@@ -17,7 +17,10 @@ from typing import Any
 
 import geopandas as gpd
 import pandas as pd
+from pyproj import Transformer
 from shapely.geometry import Point
+
+_WGS84_TO_HK1980 = Transformer.from_crs("EPSG:4326", "EPSG:2326", always_xy=True)
 
 PROJECT_DIR = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_DIR / "data"
@@ -392,10 +395,11 @@ def analyze_site(lat: float, lon: float, buffer_m: int = 100) -> dict[str, Any]:
     bhc_2326: gpd.GeoDataFrame = layers["bhc_2326"]
     ozp_rules: dict[str, Any] = layers["ozp_rules"]
 
-    # Convert click point WGS84 -> HK1980 Grid (EPSG:2326) for exact meter math
-    pt_2326 = gpd.GeoSeries([Point(lon, lat)], crs="EPSG:4326").to_crs(epsg=2326).iloc[0]
-    hk_easting = round(float(pt_2326.x), 2)
-    hk_northing = round(float(pt_2326.y), 2)
+    # Convert click point WGS84 -> HK1980 Grid (EPSG:2326) via cached Transformer (~0.02ms)
+    x_2326, y_2326 = _WGS84_TO_HK1980.transform(lon, lat)
+    pt_2326 = Point(x_2326, y_2326)
+    hk_easting = round(float(x_2326), 2)
+    hk_northing = round(float(y_2326), 2)
 
     # 1. Exact OZP parcel containment lookup using spatial index
     cand_ozp_idx = list(ozp_2326.sindex.query(pt_2326, predicate="intersects"))

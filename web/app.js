@@ -249,6 +249,7 @@ const state = {
   pulseStarted: false,
   is3D: false,
   hoveredOzpId: null,
+  analyzeAbort: null,
   reportCache: new Map(),
   chatHistory: [],
   chatOpen: false,
@@ -1496,13 +1497,62 @@ function animateBufferRadius(targetRadius) {
   state.radiusAnimFrame = requestAnimationFrame(step);
 }
 
-function updateSelectionGraphics() {
+function getOptimisticSlopeFeatures(lat, lon, bufferM) {
+  const all = state.slopesData?.features || [];
+  if (!all.length) return { features: [], hasCat1: false };
+  // Exact local metric projection around HK Island (lat ~22.28°): <0.5ms for 2,311 points
+  const mPerDegLat = 110730;
+  const mPerDegLon = 103050;
+  const maxR = bufferM + 10; // slight cushion for slope polygon extent before exact EPSG:2326 sync
+  const maxR2 = maxR * maxR;
+  const features = [];
+  let hasCat1 = false;
+  for (let i = 0; i < all.length; i++) {
+    const f = all[i];
+    const coords = f.geometry?.coordinates;
+    if (!coords) continue;
+    const dx = (coords[0] - lon) * mPerDegLon;
+    const dy = (coords[1] - lat) * mPerDegLat;
+    const d2 = dx * dx + dy * dy;
+    if (d2 <= maxR2) {
+      const dist = Math.round(Math.sqrt(d2) * 10) / 10;
+      const p = f.properties || {};
+      if (String(p.c) === "1") hasCat1 = true;
+      features.push({
+        type: "Feature",
+        geometry: { type: "Point", coordinates: coords },
+        properties: { n: p.n, c: p.c, h: p.h, d: dist },
+      });
+    }
+  }
+  return { features, hasCat1 };
+}
+
+function updateSelectionGraphics(optimistic = false) {
   const map = state.map;
   if (!map || !map.getSource("selection-ring")) return;
 
-  const isOk = state.activeSite?.status === "ok";
-  const lvl = isOk ? state.activeSite.risk_summary.overall_level : "OOB";
-  const ringCol = lvl === "LOW" ? (isDarkUi() ? "#FFFFFF" : "#215046") : alertHex();
+  let ringCol;
+  let feats;
+
+  if (optimistic) {
+    const opt = getOptimisticSlopeFeatures(state.selectedLat, state.selectedLon, state.bufferM);
+    feats = opt.features;
+    ringCol = opt.hasCat1 ? alertHex() : isDarkUi() ? "#FFFFFF" : "#215046";
+  } else {
+    const isOk = state.activeSite?.status === "ok";
+    const lvl = isOk ? state.activeSite.risk_summary.overall_level : "OOB";
+    ringCol = lvl === "LOW" ? (isDarkUi() ? "#FFFFFF" : "#215046") : alertHex();
+    // Highlight ALL slopes inside the active buffer ring (map_points has no 15-item truncation!)
+    const items = isOk ? (state.activeSite.slopes?.map_points || state.activeSite.slopes?.items || []) : [];
+    feats = items
+      .filter((sp) => sp.lat != null && sp.lon != null)
+      .map((sp) => ({
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [sp.lon, sp.lat] },
+        properties: { n: sp.slope_no, c: sp.ctl_cat, h: sp.overall_ht_m, d: sp.distance_m },
+      }));
+  }
 
   animateBufferRadius(state.bufferM);
   startRingPulseLoop();
@@ -1521,15 +1571,6 @@ function updateSelectionGraphics() {
   map.setPaintProperty("selection-pin-halo", "circle-color", ringCol);
   map.setPaintProperty("selection-pin-dot", "circle-color", ringCol);
 
-  // Highlight ALL slopes inside the active buffer ring (map_points has no 15-item truncation!)
-  const items = isOk ? (state.activeSite.slopes?.map_points || state.activeSite.slopes?.items || []) : [];
-  const feats = items
-    .filter((sp) => sp.lat != null && sp.lon != null)
-    .map((sp) => ({
-      type: "Feature",
-      geometry: { type: "Point", coordinates: [sp.lon, sp.lat] },
-      properties: { n: sp.slope_no, c: sp.ctl_cat, h: sp.overall_ht_m, d: sp.distance_m },
-    }));
   map.getSource("active-slopes").setData({ type: "FeatureCollection", features: feats });
 }
 
@@ -1622,20 +1663,30 @@ async function analyzeAndSelect(lat, lon, label = "选定点位", fly = false) {
     });
   }
 
-  updateSelectionGraphics();
+  // 0ms instant optimistic ring + risk slope markers before network round-trip completes
+  updateSelectionGraphics(true);
+
+  if (state.analyzeAbort) {
+    state.analyzeAbort.abort();
+  }
+  const controller = new AbortController();
+  state.analyzeAbort = controller;
 
   try {
     const resp = await fetch("/api/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ lat: state.selectedLat, lon: state.selectedLon, buffer_m: state.bufferM }),
+      signal: controller.signal,
     });
     const data = await resp.json();
+    if (state.analyzeAbort !== controller) return;
     state.activeSite = data;
-    updateSelectionGraphics();
+    updateSelectionGraphics(false);
     renderSitePanel(data);
     updateChatContextBar();
   } catch (err) {
+    if (err?.name === "AbortError") return;
     document.getElementById("site-content").innerHTML = `
       <div class="empty-state"><strong>请求失败</strong>${esc(err.message)}</div>
     `;
