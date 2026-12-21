@@ -1,0 +1,305 @@
+{
+  "C": {
+    "name_zh": "商业",
+    "name_en": "Commercial",
+    "planning_intention": "此地带主要是作商业发展用途，可包括办公室、商店、服务行业、娱乐场所、食肆及酒店，作为一个商业／业务中心及购物区，为全港／地区提供服务。",
+    "column_1_always_permitted": [
+      "商业浴室／按摩院",
+      "食肆",
+      "教育机构",
+      "展览或会议厅",
+      "政府用途（未另有列明者）",
+      "酒店",
+      "办公室",
+      "娱乐场所",
+      "私人会所",
+      "公用事业设施装置",
+      "商店及服务行业",
+      "训练中心"
+    ],
+    "column_2_requires_tpb_permission": [
+      "分层住宅（视具体分区大纲图而定）",
+      "政府垃圾收集站",
+      "医院",
+      "加油站",
+      "公用事业设施装置（未另有列明者）",
+      "住宅机构"
+    ],
+    "key_compliance_notes": "商业用途弹性较高；若涉及子分区（如 C(1)、C(2) 等），须核查对应分区计划大纲图《注释》的特定建筑高度限制（主水平基准以上米数 mPD）、地积比率或非建筑用地要求。",
+    "source_reference": "香港城市规划委员会《法定图则注释总表》（Master Schedule of Notes - Commercial）"
+  },
+  "R(A)": {
+    "name_zh": "住宅（甲类）",
+    "name_en": "Residential (Group A)",
+    "planning_intention": "此地带主要是作高密度住宅发展用途。在指定范围内，建筑物最低三层（或现有建筑物的非住用部分）通常经常准许作商业用途（如商店、食肆、服务行业）。",
+    "column_1_always_permitted": [
+      "分层住宅",
+      "政府用途（只限报案中心、邮局）",
+      "屋宇",
+      "图书馆",
+      "街市（只限最低三层）",
+      "商店及服务行业（只限最低三层或特设非住用楼层）",
+      "食肆（只限最低三层或特设非住用楼层）",
+      "社会福利设施（未另有列明者）"
+    ],
+    "column_2_requires_tpb_permission": [
+      "商业浴室／按摩院",
+      "教育机构（除最低三层外）",
+      "酒店",
+      "机构用途（未另有列明者）",
+      "办公室",
+      "私人会所",
+      "公用事业设施装置",
+      "宗教机构",
+      "学校（除特设非住用楼层外）"
+    ],
+    "key_compliance_notes": "属高密度市区住宅分区，改作纯商业、酒店或高层办公用途通常须向城规会提交第 16 条规划许可申请；若属 R(A)1–R(A)25 等子分区，须核查该图则的建筑高度、后移及地积比率限制。",
+    "source_reference": "香港城市规划委员会《法定图则注释总表》（Master Schedule of Notes - Residential (Group A)）"
+  },
+  "R(B)": {
+    "name_zh": "住宅（乙类）",
+    "name_en": "Residential (Group B)",
+    "planning_intention": "此地带主要是作中等密度住宅发展用途，而服务区内居民的商业用途（如零售商店及食肆）在获得城规会规划许可后或可准许。",
+    "column_1_always_permitted": [
+      "分层住宅",
+      "政府用途（只限报案中心、邮局）",
+      "屋宇",
+      "图书馆",
+      "住宅机构",
+      "社会福利设施（只限长者邻舍中心等指定设施）"
+    ],
+    "column_2_requires_tpb_permission": [
+      "食肆",
+      "教育机构",
+      "酒店",
+      "机构用途",
+      "私人会所",
+      "康体文娱场所",
+      "宗教机构",
+      "学校",
+      "商店及服务行业"
+    ],
+    "key_compliance_notes": "以中密度住宅为主，半山区及港岛坡地周边常见；开发密度与高度管制较 R(A) 更严格，且须特别留意周边注册斜坡及交通负荷评估。",
+    "source_reference": "香港城市规划委员会《法定图则注释总表》（Master Schedule of Notes - Residential (Group B)）"
+  },
+  "R(C)": {
+    "name_zh": "住宅（丙类）",
+    "name_en": "Residential (Group C)",
+    "planning_intention": "此地带主要是作低层、低密度住宅发展用途，须受严格的地积比率、上盖面积及建筑物高度限制，以配合当地环境及基础设施负荷。",
+    "column_1_always_permitted": [
+      "分层住宅",
+      "屋宇"
+    ],
+    "column_2_requires_tpb_permission": [
+      "政府用途（未另有列明者）",
+      "公用事业设施装置",
+      "住宅机构",
+      "学校",
+      "商店及服务行业（只限服务当地居民）",
+      "社会福利设施"
+    ],
+    "key_compliance_notes": "低密度、低层住宅区，对地积比率、层数及建筑物高度有严格上限；极少批出商业用途，且多位于山坡或绿化敏感区附近。",
+    "source_reference": "香港城市规划委员会《法定图则注释总表》（Master Schedule of Notes - Residential (Group C)）"
+  },
+  "R(E)": {
+    "name_zh": "住宅（戊类）",
+    "name_en": "Residential (Group E)",
+    "planning_intention": "此地带主要是鼓励透过重建方式逐步淘汰现有的工业用途，改作住宅发展，但发展商须证明拟议住宅发展可克服工业／住宅界面带来的环境问题。",
+    "column_1_always_permitted": [
+      "政府用途（只限报案中心、邮局）",
+      "工业用途（只限现有工业大厦内，视具体图则）"
+    ],
+    "column_2_requires_tpb_permission": [
+      "分层住宅",
+      "屋宇",
+      "商业／商店及服务行业",
+      "食肆",
+      "酒店",
+      "办公室",
+      "社会福利设施"
+    ],
+    "key_compliance_notes": "属工转住过渡区，拟议住宅发展须经城规会规划许可，并通常须提交环境影响评估（噪音、空气质素及土地污染）。",
+    "source_reference": "香港城市规划委员会《法定图则注释总表》（Master Schedule of Notes - Residential (Group E)）"
+  },
+  "G/IC": {
+    "name_zh": "政府、机构或社区",
+    "name_en": "Government, Institution or Community",
+    "planning_intention": "此地带主要是提供政府、机构或社区设施，以配合当地居民及／或该地区、区域，以至全港的需要；亦旨在提供土地供兴建公用设施及社区服务设施。",
+    "column_1_always_permitted": [
+      "救护站",
+      "教育机构",
+      "展览或会议厅（视具体图则）",
+      "郊野学习／教育／游客中心",
+      "消防局",
+      "政府用途（未另有列明者）",
+      "医院",
+      "图书馆",
+      "街市",
+      "警署",
+      "宗教机构",
+      "学校",
+      "社会福利设施"
+    ],
+    "column_2_requires_tpb_permission": [
+      "食肆（附属于主要机构用途以外）",
+      "分层住宅（只限员工宿舍等）",
+      "酒店",
+      "办公室（政府用途除外）",
+      "私家医院／诊所（视具体图则）",
+      "商店及服务行业"
+    ],
+    "key_compliance_notes": "核心属公共及社区设施用地，私人纯商业或纯住宅开发通常不可直接进行；若涉及改划用途，须走第 12A 条改划程序，周期长且公众咨询门槛高。",
+    "source_reference": "香港城市规划委员会《法定图则注释总表》（Master Schedule of Notes - G/IC）"
+  },
+  "O": {
+    "name_zh": "休憩用地",
+    "name_en": "Open Space",
+    "planning_intention": "此地带主要是提供户外公共空间作各种动态及／或静态康乐用途，以配合当地居民和其他市民的需要。",
+    "column_1_always_permitted": [
+      "鸟舍",
+      "郊野学习／教育／游客中心",
+      "公园及花园",
+      "凉亭",
+      "行人专区或街道",
+      "野餐地点",
+      "游乐场／游乐场地",
+      "海滨长廊",
+      "公众休憩用地",
+      "休憩场地"
+    ],
+    "column_2_requires_tpb_permission": [
+      "食肆",
+      "政府垃圾收集站",
+      "政府用途（未另有列明者）",
+      "娱乐场所",
+      "康体文娱场所",
+      "公用事业设施装置",
+      "商店及服务行业（只限小食亭等附属用途）"
+    ],
+    "key_compliance_notes": "高开发制约分区：严禁常规商业及住宅建筑物开发，仅允许与康乐、绿化及公共空间相容的轻量附属构筑物。",
+    "source_reference": "香港城市规划委员会《法定图则注释总表》（Master Schedule of Notes - Open Space）"
+  },
+  "OU": {
+    "name_zh": "其他指定用途",
+    "name_en": "Other Specified Uses",
+    "planning_intention": "此地带是专为图则上特别注明的特定用途而划定（例如历史建筑物保存作商业、文化及社区用途、海滨长廊、商业／住宅混合、公用设施、码头、填海区综合用途等）。",
+    "column_1_always_permitted": [
+      "图则上标明的指定用途（须核对 SPUSE_ENG / SPUSE_CHT 字段及该图则个别注释）"
+    ],
+    "column_2_requires_tpb_permission": [
+      "与指定用途相关的附属或相容用途（依个别分区计划大纲图注释为准）"
+    ],
+    "key_compliance_notes": "OU 属于「一事一议」专项分区，不可套用通用规则，必须结合该地块在图则上的注明用途（SPUSE）与对应 OZP 个别注释核查准许范围。",
+    "source_reference": "香港城市规划委员会《法定图则注释总表》（Master Schedule of Notes - Other Specified Uses）"
+  },
+  "GB": {
+    "name_zh": "绿化地带",
+    "name_en": "Green Belt",
+    "planning_intention": "此地带主要是利用天然地理环境作为市区和近郊的发展区的界限，以抑制市区范围的扩展，并提供土地作静态康乐场地。根据一般推定，此地带不宜进行发展。",
+    "column_1_always_permitted": [
+      "农业用途",
+      "烧烤地点",
+      "政府用途（只限报案中心）",
+      "自然保护区",
+      "自然教育径",
+      "野餐地点",
+      "公厕设施",
+      "野生动物保护区"
+    ],
+    "column_2_requires_tpb_permission": [
+      "郊野学习／教育／游客中心",
+      "政府用途（未另有列明者）",
+      "屋宇（只限重建或极个别情况）",
+      "公用事业设施装置",
+      "康体文娱场所",
+      "宗教机构",
+      "社会福利设施"
+    ],
+    "key_compliance_notes": "极高制约分区：法定推定为「不宜进行发展」（presumption against development），除非具备极强规划理据并通过严格生态、视觉及斜坡安全评估，否则极难获批建设。",
+    "source_reference": "香港城市规划委员会《法定图则注释总表》（Master Schedule of Notes - Green Belt）"
+  },
+  "CDA": {
+    "name_zh": "综合发展区",
+    "name_en": "Comprehensive Development Area",
+    "planning_intention": "此地带旨在把划定范围综合发展／重建作住宅及／或商业用途，并提供休憩用地和其他配套设施；划定此地带是为了方便当局在环境、交通、基础设施及其他限制方面对发展规模、布局及设计进行恰当的规划管制。",
+    "column_1_always_permitted": [
+      "无直接经常准许的主要建设用途（必须先提交总纲发展蓝图）"
+    ],
+    "column_2_requires_tpb_permission": [
+      "分层住宅",
+      "商业／商店及服务行业",
+      "食肆",
+      "酒店",
+      "办公室",
+      "政府、机构或社区设施",
+      "休憩用地及康体文娱设施"
+    ],
+    "key_compliance_notes": "任何发展或重建均须先向城规会提交「总纲发展蓝图」（Master Layout Plan, MLP）及各类技术评估（交通、环境、排污、空气流通、视觉影响等）并获批后方可动工。",
+    "source_reference": "香港城市规划委员会《法定图则注释总表》（Master Schedule of Notes - Comprehensive Development Area）"
+  },
+  "CP": {
+    "name_zh": "郊野公园",
+    "name_en": "Country Park",
+    "planning_intention": "此地带内的土地已根据《郊野公园条例》（第 208 章）指定为郊野公园，受郊野公园及海岸公园管理局严格管辖，以作自然保育、郊野康乐及教育用途。",
+    "column_1_always_permitted": [
+      "由郊野公园及海岸公园管理局核准的保育及郊野康乐设施"
+    ],
+    "column_2_requires_tpb_permission": [
+      "常规城市建设不适用；任何工程均受《郊野公园条例》严格限制"
+    ],
+    "key_compliance_notes": "最高级别法定保育红线：严禁一般房地产及商业开发。",
+    "source_reference": "香港《郊野公园条例》（第 208 章）及城规会法定图则说明"
+  },
+  "MRDJ": {
+    "name_zh": "主要道路及路口",
+    "name_en": "Major Road and Junction",
+    "planning_intention": "预留作干道、主要道路、交汇处及配套交通基础设施用途。",
+    "column_1_always_permitted": [
+      "道路、行人路、交通及市政道路工程"
+    ],
+    "column_2_requires_tpb_permission": [
+      "与道路及公共工程相容的公用事业装置（须获路政及规划部门同意）"
+    ],
+    "key_compliance_notes": "属交通道路用地而非可开发建筑地块，不具备独立商业或住宅开发权。",
+    "source_reference": "香港分区计划大纲图（OZP）图例及道路用地说明"
+  },
+  "NPPS": {
+    "name_zh": "行人专用区或街道",
+    "name_en": "Pedestrian Precinct / Street",
+    "planning_intention": "划定作行人专用通道、街道空间及低干扰公共步行走廊。",
+    "column_1_always_permitted": [
+      "行人通道、街道家具及公共步行设施"
+    ],
+    "column_2_requires_tpb_permission": [
+      "小型公用设施或经批准的临时社区／街道活动设施"
+    ],
+    "key_compliance_notes": "公共步行空间，不可作独立建筑物开发。",
+    "source_reference": "香港分区计划大纲图（OZP）图例说明"
+  },
+  "MB": {
+    "name_zh": "海港內湾／水域",
+    "name_en": "Marine Basin",
+    "planning_intention": "划定作内港水域、避风或海事用途，并受《保护海港条例》约束。",
+    "column_1_always_permitted": [
+      "海事及水域相关既有用途"
+    ],
+    "column_2_requires_tpb_permission": [
+      "任何涉及海港填海或海事构筑物的工程均受《保护海港条例》严格限制"
+    ],
+    "key_compliance_notes": "水域范围受《保护海港条例》「不可填海推定」约束，不具备陆上常规开发条件。",
+    "source_reference": "香港《保护海港条例》及港岛区 OZP 说明"
+  },
+  "LDC": {
+    "name_zh": "土地发展公司／市建局发展计划图范围",
+    "name_en": "Land Development Corporation / URA Development Scheme Plan Area",
+    "planning_intention": "已另行纳入市建局（前土地发展公司）法定发展计划图（DSP）规管的重建区域。",
+    "column_1_always_permitted": [
+      "须以对应的独立《发展计划图》（DSP）注释为准"
+    ],
+    "column_2_requires_tpb_permission": [
+      "须以对应的独立《发展计划图》（DSP）注释为准"
+    ],
+    "key_compliance_notes": "该地块不由当前 OZP 直接管制，须另行查阅对应的市建局发展计划图（DSP）法定条文。",
+    "source_reference": "香港城市规划委员会《分区计划大纲图》交叉引用说明"
+  }
+}

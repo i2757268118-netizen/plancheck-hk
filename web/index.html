@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlanCheck HK · 香港空间合规预检</title>
+
+  <!-- Swiss Minimalist Architectural Typography: Inter + Noto Sans SC + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- MapLibre GL JS 4.7 -->
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <!-- Markdown Renderer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <link rel="stylesheet" href="/static/styles.css?v=29" />
+</head>
+<body>
+  <!-- Full-Screen WebGL Map -->
+  <div id="map"></div>
+
+  <!-- Crisp Hover Tooltip -->
+  <div id="hover-tooltip" class="hover-tooltip hidden"></div>
+
+  <!-- Top-Left: Editorial Brand + Clean Search with Dropdown Presets -->
+  <div class="top-left-stack" id="top-left-stack">
+    <div class="surface brand-bar">
+      <div class="brand-title-wrap">
+        <span class="brand-serif">PlanCheck HK</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-sub">SPATIAL PRE-CHECK</span>
+      </div>
+      <div class="brand-tools">
+        <button id="btn-lang" class="lang-toggle-btn" title="Switch Language / 切换中英文">EN</button>
+        <button id="btn-info" class="tool-icon-btn" title="关于与数据源" aria-label="关于与数据源">i</button>
+      </div>
+    </div>
+
+    <!-- Info Popover (Stage 0/1 Boundary & Data Sources) -->
+    <div id="info-popover" class="surface info-popover hidden">
+      <div class="info-row">
+        <span class="info-k" data-i18n="infoScopeK">研究范围</span>
+        <span class="info-v" data-i18n="infoScopeV">港岛核心区（上环—湾仔）</span>
+      </div>
+      <div class="info-row">
+        <span class="info-k" data-i18n="infoCrsK">量测坐标系</span>
+        <span class="info-v mono">EPSG:2326 (HK1980)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-k" data-i18n="infoSrcK">官方数据源</span>
+        <span class="info-v">CSDI OZP · BHC · CEDD · AMO</span>
+      </div>
+      <div class="info-row">
+        <span class="info-k" data-i18n="infoStageK">尽调阶段</span>
+        <span class="info-v mono">Stage 0 Pre-Feasibility</span>
+      </div>
+      <div class="info-row">
+        <span class="info-k" data-i18n="infoModelK">智能体引擎</span>
+        <span class="info-v mono" id="info-model-label">—</span>
+      </div>
+      <div class="info-note" data-i18n="infoNote">
+        Stage 0 空间初筛覆盖法定分区（OZP）、法定高限（BHC mPD/层数/NBA）、注册斜坡（CEDD）及法定古迹（AMO）；地契条款、细分地积比率与市场估值须于 Stage 1 另行核实。
+      </div>
+    </div>
+
+    <!-- Search Input + Collapsible Reference Dropdown -->
+    <div class="search-wrap" id="search-wrap">
+      <div class="surface search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="m20.5 20.5-4.1-4.1"></path>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="搜索片区或输入经纬度…"
+          autocomplete="off"
+        />
+        <button id="search-clear" class="tool-icon-btn hidden" title="清除">×</button>
+      </div>
+      <div id="search-dropdown" class="surface search-dropdown hidden">
+        <div class="dropdown-heading" data-i18n="dropdownHeading">推荐参考地块</div>
+        <div id="preset-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Left: Sharp Zoom Stack + Scale Bar + Architectural Hatch Legend -->
+  <div class="bottom-left-stack">
+    <div class="surface zoom-stack">
+      <button id="btn-zoom-in" class="ctrl-btn" title="放大">+</button>
+      <div class="ctrl-sep"></div>
+      <button id="btn-reset-view" class="ctrl-btn" title="重置视角">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path>
+        </svg>
+      </button>
+      <div class="ctrl-sep"></div>
+      <button id="btn-zoom-out" class="ctrl-btn" title="缩小">−</button>
+      <div class="ctrl-sep"></div>
+      <button id="btn-toggle-3d" class="ctrl-btn ctrl-mono" title="切换 2D / 3D 视角">3D</button>
+    </div>
+
+    <div class="legend-col">
+      <!-- Classic Architectural Legend with matching SVG Hatch Swatches -->
+      <div id="legend-card" class="surface legend-card">
+        <div class="legend-head">
+          <span class="legend-title" data-i18n="legendTitle">LEGEND · 图例</span>
+          <button id="btn-toggle-legend" class="legend-min-btn" title="收起/展开图例">−</button>
+        </div>
+        <div id="legend-body" class="legend-body">
+          <div class="legend-grid">
+            <span class="leg-item"><span class="swatch sw-c"></span><span data-i18n="legC">商业 C</span></span>
+            <span class="leg-item"><span class="swatch sw-ra"></span><span data-i18n="legRA">住宅 R(A)</span></span>
+            <span class="leg-item"><span class="swatch sw-rb"></span><span data-i18n="legRB">住宅 R(B/C)</span></span>
+            <span class="leg-item"><span class="swatch sw-gic"></span><span data-i18n="legGIC">公共 G/IC</span></span>
+            <span class="leg-item"><span class="swatch sw-o"></span><span data-i18n="legO">休憩 O</span></span>
+            <span class="leg-item"><span class="swatch sw-gb"></span><span data-i18n="legGB">绿化 GB</span></span>
+            <span class="leg-item"><span class="swatch sw-ou"></span><span data-i18n="legOU">指定 OU</span></span>
+            <span class="leg-item"><span class="swatch sw-cda"></span><span data-i18n="legCDA">综合 CDA</span></span>
+          </div>
+          <div class="legend-divider"></div>
+          <div class="legend-constraints">
+            <span class="leg-item"><span class="sym-tri"></span><span data-i18n="legCat1">1类斜坡(高风险)</span></span>
+            <span class="leg-item"><span class="sym-dot"></span><span data-i18n="legSlope">一般斜坡</span></span>
+            <span class="leg-item"><span class="sym-her"></span><span data-i18n="legHer">法定古迹</span></span>
+            <span class="leg-item"><span class="sym-ring"></span><span data-i18n="legRing">核查缓冲环</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right: Direct 3-Mode Theme/Basemap Strip + Layer Toggle -->
+  <div class="bottom-right-stack" id="layer-anchor">
+    <div id="layer-popover" class="surface layer-popover hidden">
+      <div class="popover-title" data-i18n="layersTitle">LAYERS · 图层控制</div>
+      <label class="toggle-row">
+        <input type="checkbox" id="toggle-ozp" checked />
+        <span data-i18n="lyrOzp">法定规划分区 (OZP)</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="toggle-hatch" checked />
+        <span data-i18n="lyrHatch">建筑制图纹理 (Hatch)</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="toggle-slopes" />
+        <span data-i18n="lyrSlopes">全量斜坡背景点 (2,311)</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="toggle-heritage" checked />
+        <span data-i18n="lyrHer">法定古迹边界 (22)</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="toggle-labels" checked />
+        <span data-i18n="lyrLabels">地名与道路标注</span>
+      </label>
+    </div>
+
+    <div class="surface mode-bar">
+      <button class="mode-btn active" data-basemap="light" data-i18n="modeLight">图纸</button>
+      <div class="mode-sep"></div>
+      <button class="mode-btn" data-basemap="hud">HUD</button>
+      <div class="mode-sep"></div>
+      <button class="mode-btn" data-basemap="satellite" data-i18n="modeSat">卫星</button>
+    </div>
+
+    <button id="btn-layers" class="surface layer-fab" title="图层开关">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        <polyline points="2 17 12 22 22 17"></polyline>
+        <polyline points="2 12 12 17 22 12"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Reopen Panel Button -->
+  <button id="btn-open-panel" class="surface reopen-btn hidden" title="展开面板">
+    <span data-i18n="reopenPanel">← 核查面板</span>
+  </button>
+
+  <!-- Right Floating Workbench (Site Checkup + Optional Docked AI Copilot) -->
+  <aside id="workbench" class="surface workbench">
+    <div class="wb-topbar">
+      <div class="wb-title" data-i18n="wbTitle">场地体检</div>
+      <div class="wb-tabs" id="wb-tabs" role="tablist">
+        <button type="button" class="wb-tab active" data-wb-tab="checkup" data-i18n="wbTitle">场地体检</button>
+        <button type="button" class="wb-tab" data-wb-tab="ai" data-i18n="wbAiTab">AI 顾问</button>
+      </div>
+      <div class="wb-actions">
+        <button id="btn-collapse-panel" class="tool-icon-btn" title="收起面板">→</button>
+      </div>
+    </div>
+
+    <!-- Plan B: Architectural Drafting Radius Scale Bar -->
+    <div class="radius-bar" id="radius-bar">
+      <div class="radius-label-wrap">
+        <svg class="radius-icon" viewBox="0 0 18 18" width="13" height="13" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="7.2" stroke="currentColor" stroke-width="1.35" stroke-dasharray="2.6 2"></circle>
+          <circle cx="9" cy="9" r="3.6" stroke="currentColor" stroke-width="1.15" opacity="0.55"></circle>
+          <circle cx="9" cy="9" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span class="radius-label" data-i18n="radiusLabel">核查半径</span>
+      </div>
+      <div class="radius-rail" id="radius-rail" role="radiogroup" aria-label="Buffer Radius">
+        <button type="button" class="radius-btn" data-radius="50">50m</button>
+        <button type="button" class="radius-btn active" data-radius="100">100m</button>
+        <button type="button" class="radius-btn" data-radius="150">150m</button>
+        <button type="button" class="radius-btn" data-radius="200">200m</button>
+        <button type="button" class="radius-btn" data-radius="300">300m</button>
+      </div>
+    </div>
+
+    <div id="tab-checkup" class="wb-body active">
+      <div id="site-content">
+        <div class="empty-state" data-i18n="loadingLayers">正在读取空间图层…</div>
+      </div>
+    </div>
+
+    <div id="tab-ai" class="wb-body wb-body-ai"></div>
+  </aside>
+
+  <!-- Draggable Floating Liquid-Glass Yingxiu AI Orb (A+B Dynamic Island Intro) -->
+  <button id="ai-orb" class="ai-orb" title="PlanCheck AI" aria-label="PlanCheck AI">
+    <span class="ai-orb-shell">
+      <span class="orb-ripple-wave w1" aria-hidden="true"></span>
+      <span class="orb-ripple-wave w2" aria-hidden="true"></span>
+      <span class="ai-orb-aura"></span>
+      <span class="ai-orb-ring"></span>
+      <span class="ai-orb-core">
+        <span class="orb-blob orb-blob-pink"></span>
+        <span class="orb-blob orb-blob-green"></span>
+        <span class="orb-blob orb-blob-pearl"></span>
+        <span class="orb-gloss"></span>
+        <span class="orb-sheen" aria-hidden="true"></span>
+        <span class="orb-icon-slot">
+          <svg class="ai-orb-icon" viewBox="0 0 28 28" width="25" height="25" fill="none" aria-hidden="true">
+            <path d="M14 4.2C8.3 4.2 3.8 8.1 3.8 13c0 2.1.85 4.05 2.3 5.55-.18 1.55-.78 2.95-1.55 3.95 1.8-.2 3.55-.78 4.85-1.58 1.4.46 2.95.73 4.6.73 5.7 0 10.2-3.9 10.2-8.65S19.7 4.2 14 4.2Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"></path>
+            <text x="14" y="15.8" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4">AI</text>
+          </svg>
+        </span>
+        <span class="orb-pill-text" data-i18n="orbPillText">问 PlanCheck AI</span>
+      </span>
+    </span>
+    <span class="ai-orb-label"><span class="whisper-dot"></span><span data-i18n="orbWhisper">AI 规划顾问 · 点击提问 / 可拖动</span></span>
+  </button>
+
+  <!-- Floating AI Copilot Chat Window (Smart-Positioned, Draggable, Expandable) -->
+  <section id="ai-chat-panel" class="surface ai-chat-panel hidden" aria-label="PlanCheck AI">
+    <div id="ai-chat-dragbar" class="ai-chat-head" title="Drag to move / 按住拖动">
+      <div class="ai-chat-title-wrap">
+        <span class="ai-chat-dot" id="ai-chat-dot"></span>
+        <span class="ai-chat-title">PlanCheck AI</span>
+        <span class="ai-chat-sub" data-i18n="chatSub">空间合规顾问</span>
+      </div>
+      <div class="ai-chat-head-actions">
+        <button type="button" id="btn-dock-chat" class="tool-icon-btn" title="停靠到右侧栏 / Dock right" aria-label="Dock to right panel">
+          <svg viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.2"></rect>
+            <line x1="14.5" y1="4" x2="14.5" y2="20"></line>
+            <polyline points="8 9.5 11 12 8 14.5"></polyline>
+          </svg>
+        </button>
+        <button type="button" id="btn-expand-chat" class="tool-icon-btn" title="切换宽屏视图">⤢</button>
+        <button type="button" id="btn-clear-chat" class="tool-icon-btn" title="清空对话与地图标注 / Clear chat" aria-label="Clear chat">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+        </button>
+        <button type="button" id="btn-close-chat" class="tool-icon-btn" title="收起到悬浮球">×</button>
+      </div>
+    </div>
+
+    <div id="chat-stream" class="chat-stream">
+      <div id="chat-welcome" class="chat-welcome">
+        <div class="welcome-title" data-i18n="welcomeTitle">问地图、查合规、多点选址对比</div>
+        <div class="welcome-sub" data-i18n="welcomeSub">点击地图任意地块后可直接提问“这里能建 XX 吗”，或让我一次在地图上标出多个推荐地块。</div>
+        <div class="welcome-chips" id="welcome-chips"></div>
+      </div>
+    </div>
+
+    <!-- Live Linked Map Context Pill -->
+    <div id="chat-context-bar" class="chat-context-bar">
+      <div class="ctx-pill" id="chat-context-pill">
+        <span class="ctx-pin">●</span>
+        <span id="chat-context-text">未选中有效陆地地块</span>
+      </div>
+      <button type="button" id="btn-toggle-ctx" class="ctx-toggle-btn">已关联</button>
+    </div>
+
+    <form id="chat-form" class="chat-form">
+      <textarea
+        id="chat-input"
+        rows="1"
+        placeholder="问当前点位能否建酒店/住宅，或让我在地图标出 3 个地块…（Enter 发送，Shift+Enter 换行）"
+        autocomplete="off"
+      ></textarea>
+      <button type="submit" id="btn-send-chat" class="send-btn" title="Send / 发送" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5"></path>
+          <path d="m5 12 7-7 7 7"></path>
+        </svg>
+      </button>
+    </form>
+
+    <!-- Subtle Floating Corner Resize Handles -->
+    <div id="chat-resize-bl" class="chat-resize-handle bl" title="Drag to resize / 拖动调整大小" aria-hidden="true"></div>
+    <div id="chat-resize-br" class="chat-resize-handle br" title="Drag to resize / 拖动调整大小" aria-hidden="true"></div>
+  </section>
+
+  <script src="/static/app.js?v=30"></script>
+</body>
+</html>
