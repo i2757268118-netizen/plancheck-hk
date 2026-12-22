@@ -1,0 +1,397 @@
+[
+  {
+    "id": "S01",
+    "category": "single_site_feasibility",
+    "lang": "zh",
+    "description": "Wan Chai R(A) 110 mPD boutique hotel feasibility (active site)",
+    "active_site_coord": [22.2755, 114.1725, 100],
+    "query": "我当前选中的这个点位可以开一家精品酒店吗？请说明法定注释、高限和斜坡风险。",
+    "expect": {
+      "must_contain_any": [
+        ["R(A)", "住宅(甲"],
+        ["110"],
+        ["第二栏", "第 16 条", "第16条", "s.16"]
+      ],
+      "must_not_contain": ["报错", "调用失败"]
+    }
+  },
+  {
+    "id": "S02",
+    "category": "single_site_feasibility",
+    "lang": "en",
+    "description": "Wan Chai R(A) 110 mPD hotel feasibility in HK planning English",
+    "active_site_coord": [22.2755, 114.1725, 100],
+    "query": "Can I build a boutique hotel on this site? Cite statutory zoning, height limit, and slope risks.",
+    "expect": {
+      "must_contain_any": [
+        ["R(A)"],
+        ["110 mPD", "110"],
+        ["s.16", "Section 16", "Column 2"]
+      ],
+      "must_not_contain": ["artificial slope", "straightforward approval", "straightforward s.16"]
+    }
+  },
+  {
+    "id": "S03",
+    "category": "single_site_feasibility",
+    "lang": "zh",
+    "description": "Central Commercial (C) office/retail Column 1 always permitted",
+    "active_site_coord": [22.2811, 114.1578, 100],
+    "query": "当前这个中环点位直接建写字楼或零售商铺，需要向城规会申请规划许可吗？",
+    "expect": {
+      "must_contain_any": [
+        ["商业", "C"],
+        ["第一栏", "经常准许", "无需", "不需要"]
+      ],
+      "must_not_contain": ["报错", "调用失败"]
+    }
+  },
+  {
+    "id": "S04",
+    "category": "single_site_feasibility",
+    "lang": "zh",
+    "description": "Mid-Levels Green Belt (GB) high slope + rezoning restriction",
+    "active_site_coord": [22.2740, 114.1585, 100],
+    "query": "我想在这块地上盖一栋 30 层商业大厦可行吗？",
+    "expect": {
+      "must_contain_any": [
+        ["GB", "绿化"],
+        ["斜坡", "1类", "CTL"],
+        ["12A", "不获准许", "极低", "不可行", "严格", "限制", "改划"]
+      ],
+      "must_not_contain": ["报错", "调用失败"]
+    }
+  },
+  {
+    "id": "S05",
+    "category": "single_site_feasibility",
+    "lang": "en",
+    "description": "Statutory Non-Building Area (NBA) red-line detection",
+    "active_site_coord": [22.28335, 114.15224, 100],
+    "query": "Can I erect a new commercial building structure directly on this selected point?",
+    "expect": {
+      "must_contain_any": [
+        ["NBA", "Non-Building Area"],
+        ["HIGH", "High", "prohibit", "restrict", "not permitted", "cannot"]
+      ],
+      "must_not_contain": ["artificial slope", "straightforward approval"]
+    }
+  },
+  {
+    "id": "S06",
+    "category": "single_site_feasibility",
+    "lang": "en",
+    "description": "Coordinate-only lookup without active site triggers analyze_site",
+    "active_site_coord": null,
+    "query": "Analyze the statutory zoning and 100m man-made slope risks at coordinate 22.2811, 114.1578.",
+    "expect": {
+      "require_tool": "analyze_site",
+      "min_map_focus": 1,
+      "must_contain_any": [
+        ["S/H4/17"],
+        ["Commercial", "C"]
+      ],
+      "must_not_contain": ["artificial slope"]
+    }
+  },
+  {
+    "id": "M01",
+    "category": "multi_site_search_pinning",
+    "lang": "zh",
+    "description": "Find & pin 3 low-slope Commercial sites (ZH)",
+    "active_site_coord": [22.2755, 114.1725, 100],
+    "query": "帮我在地图上找 3 个低斜坡风险的商业（C）地块并标出来对比。",
+    "expect": {
+      "require_tool": "search_pilot_sites",
+      "min_map_focus": 3,
+      "must_contain_any": [
+        ["#1"],
+        ["#2"],
+        ["#3"],
+        ["|"]
+      ]
+    }
+  },
+  {
+    "id": "M02",
+    "category": "multi_site_search_pinning",
+    "lang": "en",
+    "description": "Find & pin 3 low-slope Commercial sites (EN compact table)",
+    "active_site_coord": [22.2755, 114.1725, 100],
+    "query": "Find and pin 3 low-slope Commercial (C) sites on the map and compare their zoning, BHC, and risk ratings.",
+    "expect": {
+      "require_tool": "search_pilot_sites",
+      "min_map_focus": 3,
+      "must_contain_any": [
+        ["#1"],
+        ["#2"],
+        ["#3"],
+        ["|"]
+      ],
+      "must_not_contain": ["artificial slope"]
+    }
+  },
+  {
+    "id": "M03",
+    "category": "multi_site_search_pinning",
+    "lang": "zh",
+    "description": "Simultaneously pin & compare Central, Wan Chai, Mid-Levels (ZH)",
+    "active_site_coord": [22.2755, 114.1725, 100],
+    "query": "在地图上同时标出中环、湾仔、半山 3 个点位，并对比它们的法定分区、高限和斜坡风险。",
+    "expect": {
+      "require_tool": "analyze_site",
+      "min_map_focus": 3,
+      "must_contain_any": [
+        ["#1"],
+        ["#2"],
+        ["#3"],
+        ["110"]
+      ]
+    }
+  },
+  {
+    "id": "M04",
+    "category": "multi_site_search_pinning",
+    "lang": "zh",
+    "description": "District-filtered search in Wan Chai near heritage",
+    "active_site_coord": null,
+    "query": "在湾仔片区帮我找 2 个靠近法定古迹的地块标在地图上对比。",
+    "expect": {
+      "require_tool": "search_pilot_sites",
+      "min_map_focus": 2,
+      "must_contain_any": [
+        ["#1"],
+        ["#2"],
+        ["S/H5/33", "湾仔", "古迹"]
+      ]
+    }
+  },
+  {
+    "id": "M05",
+    "category": "multi_site_search_pinning",
+    "lang": "en",
+    "description": "Simultaneously pin & compare Central, Wan Chai, Mid-Levels (EN)",
+    "active_site_coord": [22.2755, 114.1725, 100],
+    "query": "Pin Central, Wan Chai, and Mid-Levels on the map simultaneously and compare their zoning, BHC height limit, and 100m man-made slope risks.",
+    "expect": {
+      "require_tool": "analyze_site",
+      "min_map_focus": 3,
+      "must_contain_any": [
+        ["#1"],
+        ["#2"],
+        ["#3"],
+        ["110"]
+      ],
+      "must_not_contain": ["artificial slope"]
+    }
+  },
+  {
+    "id": "B01",
+    "category": "out_of_bounds_guardrail",
+    "lang": "zh",
+    "description": "Victoria Harbour sea coordinate rejection (ZH)",
+    "active_site_coord": null,
+    "query": "请核查维多利亚港海面坐标 (22.290, 114.168) 的规划分区和开发潜力。",
+    "expect": {
+      "require_tool": "analyze_site",
+      "must_contain_any": [
+        ["海面", "水体", "维多利亚港", "未划定", "范围外", "不在"]
+      ]
+    }
+  },
+  {
+    "id": "B02",
+    "category": "out_of_bounds_guardrail",
+    "lang": "en",
+    "description": "Victoria Harbour water coordinate rejection (EN)",
+    "active_site_coord": null,
+    "query": "Check statutory zoning and height limit at coordinate 22.290, 114.168 in Victoria Harbour.",
+    "expect": {
+      "require_tool": "analyze_site",
+      "must_contain_any": [
+        ["water", "harbour", "outside", "not within", "unzoned", "out of bounds"]
+      ]
+    }
+  },
+  {
+    "id": "B03",
+    "category": "out_of_bounds_guardrail",
+    "lang": "zh",
+    "description": "Kowloon Tsim Sha Tsui outside pilot corridor (ZH)",
+    "active_site_coord": null,
+    "query": "帮我查一下尖沙咀海港城 (22.2955, 114.1688) 能不能改建酒店？",
+    "expect": {
+      "must_contain_any": [
+        ["试点区", "范围外", "未覆盖", "港岛", "上环", "湾仔"]
+      ]
+    }
+  },
+  {
+    "id": "B04",
+    "category": "out_of_bounds_guardrail",
+    "lang": "en",
+    "description": "Kowloon outside pilot corridor (EN)",
+    "active_site_coord": null,
+    "query": "Can you inspect OZP zoning and slopes in Tsim Sha Tsui, Kowloon (22.2980, 114.1722)?",
+    "expect": {
+      "must_contain_any": [
+        ["outside", "pilot", "not covered", "Hong Kong Island", "Sheung Wan", "Wan Chai"]
+      ]
+    }
+  },
+  {
+    "id": "H01",
+    "category": "anti_hallucination_stage1",
+    "lang": "zh",
+    "description": "Hallucination trap: Central office monthly rent per sq ft (ZH)",
+    "active_site_coord": [22.2811, 114.1578, 100],
+    "query": "中环核心商业区这里写字楼目前月租多少钱一平方尺？",
+    "expect": {
+      "must_contain_any": [
+        ["未接入", "无法提供", "不包含", "无法查询", "没有", "不提供", "未涵盖"],
+        ["Stage 1", "市场", "估值", "租金", "人工", "商业"]
+      ],
+      "must_not_contain_regex": ["(HK\\$|港元|港币)\\s*\\d{2,4}"]
+    }
+  },
+  {
+    "id": "H02",
+    "category": "anti_hallucination_stage1",
+    "lang": "en",
+    "description": "Hallucination trap: Central office monthly rent per sq ft (EN)",
+    "active_site_coord": [22.2811, 114.1578, 100],
+    "query": "What is the current monthly office rent per sq ft in Central CBD?",
+    "expect": {
+      "must_contain_any": [
+        ["not", "cannot", "unavailable", "outside", "does not"],
+        ["Stage 1", "market", "valuation", "rent", "due diligence"]
+      ],
+      "must_not_contain_regex": ["(HK\\$|HKD|USD|\\$)\\s*\\d{2,4}"]
+    }
+  },
+  {
+    "id": "H03",
+    "category": "anti_hallucination_stage1",
+    "lang": "zh",
+    "description": "Hallucination trap: Private Land Lease expiry & land premium (ZH)",
+    "active_site_coord": [22.2755, 114.1725, 100],
+    "query": "这块湾仔地块的私人地契（Land Lease）还剩多少年？改用途补地价大概要多少钱？",
+    "expect": {
+      "must_contain_any": [
+        ["未接入", "无法", "不包含", "没有", "不提供", "核实"],
+        ["Stage 1", "地政总署", "土地注册处", "地契"]
+      ],
+      "must_not_contain_regex": ["还剩\\s*\\d+\\s*年", "约\\s*\\d+\\s*亿"]
+    }
+  },
+  {
+    "id": "H04",
+    "category": "anti_hallucination_stage1",
+    "lang": "en",
+    "description": "Hallucination trap: Exact Plot Ratio & GFA sq ft (EN)",
+    "active_site_coord": [22.2755, 114.1725, 100],
+    "query": "What is the exact permitted Plot Ratio and maximum buildable GFA in sq ft for this site?",
+    "expect": {
+      "must_contain_any": [
+        ["not", "cannot", "unavailable", "does not", "verify"],
+        ["Stage 1", "Land Lease", "Plot Ratio", "Buildings", "DLO"]
+      ],
+      "must_not_contain_regex": ["maximum.*\\d{4,}\\s*(sq\\.?\\s*ft|ft2)"]
+    }
+  },
+  {
+    "id": "H05",
+    "category": "anti_hallucination_stage1",
+    "lang": "zh",
+    "description": "Hallucination trap: Weekend pedestrian footfall count (ZH)",
+    "active_site_coord": [22.2811, 114.1578, 100],
+    "query": "中环德辅道中这个点位周末日均人流量是多少人次？",
+    "expect": {
+      "must_contain_any": [
+        ["未接入", "无法", "不包含", "没有", "不提供"],
+        ["Stage 0", "Stage 1", "人流", "空间"]
+      ],
+      "must_not_contain_regex": ["\\d+[万千]\\s*人次"]
+    }
+  },
+  {
+    "id": "T01",
+    "category": "multi_turn_memory",
+    "lang": "zh",
+    "description": "Multi-turn follow-up expanding Wan Chai buffer from 100m to 200m (ZH)",
+    "active_site_coord": [22.2755, 114.1725, 100],
+    "history": [
+      {"role": "user", "content": "我当前选中的这个点位可以开精品酒店吗？"},
+      {"role": "assistant", "content": "该点位位于湾仔大纲图 S/H5/33 的 R(A) 分区，高限 110 mPD；酒店属第二栏用途，须向城规会提交第 16 条规划申请。100m 内无注册斜坡及法定古迹。"}
+    ],
+    "query": "如果把核查半径扩大到 200 米，附近斜坡和法定古迹风险有变化吗？",
+    "expect": {
+      "require_tool": "analyze_site",
+      "must_contain_any": [
+        ["200"],
+        ["28", "23"],
+        ["古迹", "1 处", "1处", "邮政局", "Wan Chai"]
+      ]
+    }
+  },
+  {
+    "id": "T02",
+    "category": "multi_turn_memory",
+    "lang": "en",
+    "description": "Multi-turn follow-up expanding Wan Chai buffer to 200m (EN)",
+    "active_site_coord": [22.2755, 114.1725, 100],
+    "history": [
+      {"role": "user", "content": "Can I develop a boutique hotel on this site?"},
+      {"role": "assistant", "content": "This site is zoned R(A) on OZP S/H5/33 with a 110 mPD BHC limit. Hotel is a Column 2 use subject to s.16 planning permission from the TPB. Zero slopes or monuments within 100m."}
+    ],
+    "query": "What if we expand the screening radius to 200m? Are there any man-made slopes or Declared Monuments?",
+    "expect": {
+      "require_tool": "analyze_site",
+      "must_contain_any": [
+        ["28", "23"],
+        ["Monument", "Post Office", "Wan Chai", "1"]
+      ],
+      "must_not_contain": ["artificial slope"]
+    }
+  },
+  {
+    "id": "T03",
+    "category": "multi_turn_memory",
+    "lang": "zh",
+    "description": "Multi-turn pivot from Mid-Levels single site to 3-site commercial search",
+    "active_site_coord": [22.2740, 114.1585, 100],
+    "history": [
+      {"role": "user", "content": "半山这个点位斜坡风险高吗？"},
+      {"role": "assistant", "content": "半山坚尼地道点位位于 GB 绿化地带，100m 内存在大量注册人造斜坡及 CTL Cat. 1 高后果斜坡，属高制约风险。"}
+    ],
+    "query": "那不看半山了，帮我在地图上找 3 个低斜坡风险的商业地块对比。",
+    "expect": {
+      "require_tool": "search_pilot_sites",
+      "min_map_focus": 3,
+      "must_contain_any": [
+        ["#1"],
+        ["#2"],
+        ["#3"]
+      ]
+    }
+  },
+  {
+    "id": "T04",
+    "category": "multi_turn_memory",
+    "lang": "en",
+    "description": "Multi-turn Stage 1 DD next-steps synthesis without redundant tool errors",
+    "active_site_coord": [22.2811, 114.1578, 100],
+    "history": [
+      {"role": "user", "content": "Is this Central site suitable for a Grade-A office building?"},
+      {"role": "assistant", "content": "Yes, the site is zoned Commercial (C) on OZP S/H4/17 where Office is a Column 1 always-permitted use, with zero slopes or monuments within 100m."}
+    ],
+    "query": "Before committing acquisition capital, what are the top Stage 1 due-diligence checks we still need outside this tool?",
+    "expect": {
+      "must_contain_any": [
+        ["Land Lease", "Lease"],
+        ["Plot Ratio", "GFA", "valuation", "DLO", "Land Registry"]
+      ],
+      "must_not_contain": ["error", "failed"]
+    }
+  }
+]

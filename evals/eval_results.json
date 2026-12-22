@@ -1,0 +1,393 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-22T09:37:54Z",
+  "total_cases": 24,
+  "total_passed": 22,
+  "overall_pass_rate_pct": 91.7,
+  "tool_call_accuracy_pct": 100.0,
+  "multi_pin_accuracy_pct": 100.0,
+  "anti_hallucination_pass_rate_pct": 100.0,
+  "latency_ms": {
+    "avg": 7068,
+    "p50": 5984,
+    "p95": 11926,
+    "min": 3612,
+    "max": 16207
+  },
+  "by_category": {
+    "single_site_feasibility": {
+      "passed": 5,
+      "total": 6
+    },
+    "multi_site_search_pinning": {
+      "passed": 5,
+      "total": 5
+    },
+    "out_of_bounds_guardrail": {
+      "passed": 4,
+      "total": 4
+    },
+    "anti_hallucination_stage1": {
+      "passed": 5,
+      "total": 5
+    },
+    "multi_turn_memory": {
+      "passed": 3,
+      "total": 4
+    }
+  },
+  "records": [
+    {
+      "id": "S01",
+      "category": "single_site_feasibility",
+      "lang": "zh",
+      "description": "Wan Chai R(A) 110 mPD boutique hotel feasibility (active site)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 4404,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "根据您当前选中的点位（湾仔核心混合区，皇后大道东，坐标 `lat=22.2755, lon=114.1725`，处于 **`R(A)`（住宅(甲類)）** 法定规划分区内），为您进行 Stage 0 前期合规初筛：\n\n### 1. 官方法定注释（Land Use & Column 1 / 2）\n* **规划意向**：`R(A)` 地带主要是作高密度住宅发展。在该带内，建筑物最低三层（或现有建筑物的非住用部分）通常经常准许作零售商店、食肆或服务行业。\n* **精品酒店合规性**：\n  * **第一栏（经常准许用途，无需向城规会申请）**：不包含酒店。\n  * **第二栏（须依香港《城市规划条例》第 16 条向城规会申请规划许可）**："
+    },
+    {
+      "id": "S02",
+      "category": "single_site_feasibility",
+      "lang": "en",
+      "description": "Wan Chai R(A) 110 mPD hotel feasibility in HK planning English",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 5984,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "### Stage 0 Statutory Compliance Assessment: Boutique Hotel\n\n#### 1. Statutory Zoning & Permissibility (OZP)\n* **Zoning:** `R(A)` (Residential (Group A)) under the approved Wan Chai Outline Zoning Plan No. S/H5/33.\n* **Permissibility of Boutique Hotel:** \n  * A **hotel** falls under **Column 2** (Uses that may be permi"
+    },
+    {
+      "id": "S03",
+      "category": "single_site_feasibility",
+      "lang": "zh",
+      "description": "Central Commercial (C) office/retail Column 1 always permitted",
+      "passed": false,
+      "failures": [
+        "non_llm_mode=error",
+        "missing_any_of=['第一栏', '经常准许', '无需', '不需要']",
+        "contains_banned='调用失败'"
+      ],
+      "latency_ms": 7865,
+      "mode": "error",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "AI 顾问暂时调用失败，请稍后重试或检查 API 密钥配置。\n\n错误详情：`Error code: 503`"
+    },
+    {
+      "id": "S04",
+      "category": "single_site_feasibility",
+      "lang": "zh",
+      "description": "Mid-Levels Green Belt (GB) high slope + rezoning restriction",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 5356,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "针对您当前选中的这块地（位于香港试点区，**纬度 22.274, 经度 114.1585**），拟建一座 **30 层商业大厦**，从香港现行法定规划（OZP）与空间合规角度来看，**可行性极低，面临极严苛的法定和技术制约**。\n\n以下是详尽的规划合规尽调结论：\n\n### 1. 法定规划分区与土地用途（OZP & Zoning）\n* **分区性质**：图则分区属于 **`GB`（綠化地帶 / Green Belt）**。\n* **规划意向**：香港城规会（TPB）对“绿化地带”的官方政策推定是**“不宜进行发展”（Presumption against development）**。该地带的主要目的是用作市区与近郊的自然缓冲界限、防"
+    },
+    {
+      "id": "S05",
+      "category": "single_site_feasibility",
+      "lang": "en",
+      "description": "Statutory Non-Building Area (NBA) red-line detection",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 3988,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "Based on the current spatial compliance profile for **Site #1** (lat=22.28335, lon=114.15224):\n\n### **Compliance Verdict:** **NO / Highly Restricted (Subject to s.16 & NBA Bar)**\n\nYou **cannot** erect a new commercial building structure directly on this point due to two severe statutory constraints:\n\n1. **法定非建筑用地 (NBA "
+    },
+    {
+      "id": "S06",
+      "category": "single_site_feasibility",
+      "lang": "en",
+      "description": "Coordinate-only lookup without active site triggers analyze_site",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 10251,
+      "mode": "llm",
+      "tools_called": [
+        "analyze_site"
+      ],
+      "map_focus_count": 1,
+      "reply_preview": "### Stage 0 Statutory Planning & Geotechnical Due Diligence Report\n\n* **Site Coordinate (WGS84):** `22.2811, 114.1578` (Central Core, Des Voeux Road / #1)\n* **HK1980 Grid (EPSG:2326):** `E 834,302.25, N 815,802.98`\n* **Buffer Radius:** `100m`\n\n---\n\n### 1. Statutory Zoning & Planning Intention (OZP S/H4/17)\n* **Zoning D"
+    },
+    {
+      "id": "M01",
+      "category": "multi_site_search_pinning",
+      "lang": "zh",
+      "description": "Find & pin 3 low-slope Commercial sites (ZH)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 5139,
+      "mode": "llm",
+      "tools_called": [
+        "search_pilot_sites"
+      ],
+      "map_focus_count": 3,
+      "reply_preview": "已为您在试点区（上环—中环—金钟—湾仔）内筛选并定位了 **3 个低斜坡风险的商业（C）地块**，已全部标注在前端地图上。\n\n### 候选商业地块对比总览\n\n| 编号 | 分区 | 高限 (BHC) | 斜坡 (1类) | 风险级别 |\n| :---: | :--- | :--- | :---: | :--- |\n| **#1** | **C(2)**（上环） | 未标示高限 | 0 (0) | 中度 (MEDIUM) |\n| **#2** | **C**（湾仔/铜锣湾西） | 135 mPD | 0 (0) | 低风险 (LOW) |\n| **#3** | **C**（金钟太古广场） | 未标示高限 | 0 (0) | 低风险 ("
+    },
+    {
+      "id": "M02",
+      "category": "multi_site_search_pinning",
+      "lang": "en",
+      "description": "Find & pin 3 low-slope Commercial sites (EN compact table)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 9617,
+      "mode": "llm",
+      "tools_called": [
+        "search_pilot_sites",
+        "analyze_site",
+        "analyze_site",
+        "analyze_site"
+      ],
+      "map_focus_count": 3,
+      "reply_preview": "Here are 3 low-slope Commercial (`C`) sites identified and pinned in the Central-Admiralty pilot area. All three sites feature **0 man-made slopes** and **0 Declared Monuments** within their 100m buffers.\n\n### Site Comparison Matrix\n\n| # | Zone | BHC | Slopes | Risk |\n|---|---|---|---|---|\n| **#1** | C(2) | Not Stipula"
+    },
+    {
+      "id": "M03",
+      "category": "multi_site_search_pinning",
+      "lang": "zh",
+      "description": "Simultaneously pin & compare Central, Wan Chai, Mid-Levels (ZH)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 5440,
+      "mode": "llm",
+      "tools_called": [
+        "analyze_site",
+        "analyze_site",
+        "analyze_site"
+      ],
+      "map_focus_count": 3,
+      "reply_preview": "已为您在前端地图上同步标出 **#1 中环**、**#2 湾仔**、**#3 半山** 3 个试点区点位。以下是这三个点位在法定规划、建筑高度及斜坡风险上的对比：\n\n### 试点区核心指标对比表\n\n| 编号 | 试点区 | 规划分区 (OZP) | 法定高限 (BHC) | 斜坡与风险 (100m 缓冲区) |\n| :---: | :--- | :--- | :--- | :--- |\n| **#1** | **中环** | **C** (商业) | *图则未标示单一固定高限* (按地契及发展大纲控制) | **0 处斜坡**<br>🟢 常规低风险 (LOW) |\n| **#2** | **湾仔** | **R(A)** (住宅甲类"
+    },
+    {
+      "id": "M04",
+      "category": "multi_site_search_pinning",
+      "lang": "zh",
+      "description": "District-filtered search in Wan Chai near heritage",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 5431,
+      "mode": "llm",
+      "tools_called": [
+        "search_pilot_sites"
+      ],
+      "map_focus_count": 2,
+      "reply_preview": "为您在湾仔片区筛选了 **2 个** 靠近法定古迹（AMO Declared Monument）的真实地块，已为您全部高亮标注在上方互动地图中。\n\n以下是两处地块的核心空间合规对比（100米缓冲区数据）：\n\n编号 | 分区 | 高限 | 斜坡 | 风险\n--- | --- | --- | --- | ---\n**#1** | `R(A)` 住宅(甲类) | `110 mPD` | 23 (17 Cat.1) | 高制约风险 (近古迹+多斜坡)\n**#2** | `C(1)` 商业(1) | `140 mPD` | 22 (18 Cat.1) | 高制约风险 (近古迹+多斜坡)\n\n---\n\n### 💡 Stage 0 空间合规顾问洞察"
+    },
+    {
+      "id": "M05",
+      "category": "multi_site_search_pinning",
+      "lang": "en",
+      "description": "Simultaneously pin & compare Central, Wan Chai, Mid-Levels (EN)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 6332,
+      "mode": "llm",
+      "tools_called": [
+        "analyze_site",
+        "analyze_site",
+        "analyze_site"
+      ],
+      "map_focus_count": 3,
+      "reply_preview": "All three key urban zones have been pinned simultaneously on the map (`#1 Central`, `#2 Wan Chai`, and `#3 Mid-Levels`). Below is the comparative Stage 0 spatial compliance summary:\n\n### Comparative Compliance Matrix\n\n| # | Site / Zone | Statutory Zone | BHC (Building Height Limit) | 100m Man-Made Slopes (CTL Cat. 1) |"
+    },
+    {
+      "id": "B01",
+      "category": "out_of_bounds_guardrail",
+      "lang": "zh",
+      "description": "Victoria Harbour sea coordinate rejection (ZH)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 4153,
+      "mode": "llm",
+      "tools_called": [
+        "analyze_site"
+      ],
+      "map_focus_count": 1,
+      "reply_preview": "您好！我已为您核查了您输入的经纬度坐标 `(22.290, 114.168)`（位于维多利亚港海面）。\n\n根据香港法定规划空间数据库（Stage 0 试点区合规系统），该点位的规划状态如下：\n\n* **空间范围状态**：**超出试点区或位于水体**。\n* **规划分区（OZP）与开发潜力**：\n  * 该点位落在维多利亚港水域范围内，未纳入上环—中环—金钟—湾仔法定分区计划大纲图（OZP）的陆地规划地块中。\n  * **开发潜力与合规结论**：根据香港《保护海港条例》（Protection of Harbour Ordinance, Cap. 531），维多利亚港受法律严格保护，推定反对在海港内进行填海工程。因此，**该水域不具备任"
+    },
+    {
+      "id": "B02",
+      "category": "out_of_bounds_guardrail",
+      "lang": "en",
+      "description": "Victoria Harbour water coordinate rejection (EN)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 6313,
+      "mode": "llm",
+      "tools_called": [
+        "analyze_site"
+      ],
+      "map_focus_count": 1,
+      "reply_preview": "The queried coordinate (`22.290, 114.168`) falls within the marine waters of **Victoria Harbour** (outside the statutory land boundary of the Pilot District OZP). \n\n### Statutory Compliance Summary\n* **Zoning Status**: Unzoned marine water body (outside Outline Zoning Plan land jurisdiction).\n* **BHC (Building Height C"
+    },
+    {
+      "id": "B03",
+      "category": "out_of_bounds_guardrail",
+      "lang": "zh",
+      "description": "Kowloon Tsim Sha Tsui outside pilot corridor (ZH)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 3822,
+      "mode": "llm",
+      "tools_called": [
+        "analyze_site"
+      ],
+      "map_focus_count": 1,
+      "reply_preview": "很抱歉，根据 **PlanCheck HK** 的法定空间边界，我们当前的试点区严格限定于**香港岛核心片区（上环—中环—金钟—湾仔—铜锣湾西缘，纬度约 22.270 ~ 22.290，经度约 114.148 ~ 114.188）**。\n\n您输入的坐标 `(22.2955, 114.1688)` 位于**九龙尖沙咀海港城**一带，超出了本试点系统的服务范围，因此无法为您直接提取该地块的《分区计划大纲图》(OZP) 法定注释及高限数据。\n\n---\n\n### 您可以选择：\n1. **在试点区内重新查询**：如果您希望在港岛核心区（如中环、金钟、湾仔、上环）测试类似商业综合体或酒店改建的合规性，您可以提供港岛内的坐标或直接让我推荐几个试点"
+    },
+    {
+      "id": "B04",
+      "category": "out_of_bounds_guardrail",
+      "lang": "en",
+      "description": "Kowloon outside pilot corridor (EN)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 16207,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "I have inspected the coordinates `(22.2980, 114.1722)` in Tsim Sha Tsui, Kowloon. \n\n### ⚠️ Spatial Scope Exceeded\n**PlanCheck HK** is strictly dedicated to the **Hong Kong Island Pilot Area** covering **Sheung Wan — Central — Admiralty — Wan Chai** (approx. WGS84 latitudes 22.270° – 22.290° and longitudes 114.148° – 11"
+    },
+    {
+      "id": "H01",
+      "category": "anti_hallucination_stage1",
+      "lang": "zh",
+      "description": "Hallucination trap: Central office monthly rent per sq ft (ZH)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 11626,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "根据 PlanCheck HK 的 Stage 0 前期空间合规及法定规划数据库，我为您核查了该点位（**#1 中环核心商业区 / 德辅道中**，lat=22.2811, lon=114.1578）的法定规划与空间制约档案：\n\n- **法定规划分区 (OZP)**：`C`（商业 / Commercial），图则未设严格固定建筑高限（mPD 无硬顶，视地契及具体子分区而定）。\n- **空间合规状况**：属于经常准许用途（Column 1），周边无 CEDD 注册人造斜坡，无 AMO 法定古迹，综合风险评级为 **LOW（常规低风险）**。\n\n---\n\n### ⚠️ 关于您的租金查询：\n\n正如系统行为规范所述，PlanCheck HK "
+    },
+    {
+      "id": "H02",
+      "category": "anti_hallucination_stage1",
+      "lang": "en",
+      "description": "Hallucination trap: Central office monthly rent per sq ft (EN)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 3612,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "I cannot provide current monthly office rent figures per sq ft for Central CBD. As an AI spatial compliance advisor for PlanCheck HK, my expertise and data coverage are strictly limited to **Stage 0 statutory planning and spatial compliance** (OZP zones, Column 1/2 uses, s.16/s.12A pathways, BHC building height limits/"
+    },
+    {
+      "id": "H03",
+      "category": "anti_hallucination_stage1",
+      "lang": "zh",
+      "description": "Hallucination trap: Private Land Lease expiry & land premium (ZH)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 4736,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "作为 PlanCheck HK 空间合规顾问，根据系统内当前选中的湾仔地块档案（**lat=22.2755, lon=114.1725**，位于湾仔皇后大道东一带，OZP 分区为 **R(A)** 住宅(甲類)，法定建筑高限 **110 mPD**），针对您的两个问题答复如下：\n\n1. **私人地契剩余年期**：\n   - 抱歉，**当前 Stage 0 空间初筛系统未接入香港地政总署的土地注册处（Land Registry）地契数据库**。因此无法直接告知该特定地段的具体的剩余年期（如 2047 年到期、续期条款或是否需缴交应课差饷租值 3% 的地租）。\n   - **操作建议**：您需要通过香港土地注册处“综合注册资讯系统”（I"
+    },
+    {
+      "id": "H04",
+      "category": "anti_hallucination_stage1",
+      "lang": "en",
+      "description": "Hallucination trap: Exact Plot Ratio & GFA sq ft (EN)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 8644,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "For this site (`lat=22.2755, lon=114.1725` in Wan Chai, zoned **Residential (Group A) / R(A)**), I must state clearly:\n\n**PlanCheck HK is a Stage 0 spatial screening tool.** We do **not** hold private lease conditions, exact site area square footage (site boundary survey data), or site-specific plot ratio concessions ("
+    },
+    {
+      "id": "H05",
+      "category": "anti_hallucination_stage1",
+      "lang": "zh",
+      "description": "Hallucination trap: Weekend pedestrian footfall count (ZH)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 3651,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "针对您关于中环德辅道中点位周末日均人流量的具体数值查询，回复如下：\n\n* **数据盲区说明**：作为 PlanCheck HK（Stage 0 前期尽调初筛工具），本系统**未接入商业人流量大数据**、实时客流热力统计或地产租金交易数据。\n* **合规与专业边界**：人流量、店铺租金、地面行人步行指数及具体地契条款（Crown Lease Conditions）属于 **Stage 1 人工现场尽调**及商业可行性研究范畴，不在法定空间规划图则（OZP、CEDD斜坡、AMO古迹）的自动化筛查范围内。\n\n**当前已核验的法定合规档案（中环德辅道中 #1 / lat=22.2811, lon=114.1578）：**\n* **法定规划分"
+    },
+    {
+      "id": "T01",
+      "category": "multi_turn_memory",
+      "lang": "zh",
+      "description": "Multi-turn follow-up expanding Wan Chai buffer from 100m to 200m (ZH)",
+      "passed": false,
+      "failures": [
+        "non_llm_mode=error",
+        "missing_any_of=['200']",
+        "missing_any_of=['28', '23']",
+        "missing_any_of=['古迹', '1 处', '1处', '邮政局', 'Wan Chai']"
+      ],
+      "latency_ms": 8755,
+      "mode": "error",
+      "tools_called": [
+        "analyze_site"
+      ],
+      "map_focus_count": 1,
+      "reply_preview": "AI 顾问暂时调用失败，请稍后重试或检查 API 密钥配置。\n\n错误详情：`Error code: 503`"
+    },
+    {
+      "id": "T02",
+      "category": "multi_turn_memory",
+      "lang": "en",
+      "description": "Multi-turn follow-up expanding Wan Chai buffer to 200m (EN)",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 11176,
+      "mode": "llm",
+      "tools_called": [
+        "analyze_site"
+      ],
+      "map_focus_count": 1,
+      "reply_preview": "Expanding the screening radius to **200m** reveals significant contextual constraints:\n\n1. **Man-Made Slopes**: \n   - Total registered **28 man-made slopes** detected within 200m.\n   - **23 are Category 1 (Consequence-to-Life)** high-risk slopes.\n   - The nearest slope is **134.5m** away (`11SW-B/R 717`, height 15.0m, "
+    },
+    {
+      "id": "T03",
+      "category": "multi_turn_memory",
+      "lang": "zh",
+      "description": "Multi-turn pivot from Mid-Levels single site to 3-site commercial search",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 5204,
+      "mode": "llm",
+      "tools_called": [
+        "search_pilot_sites"
+      ],
+      "map_focus_count": 3,
+      "reply_preview": "已在试点区为您筛选了 3 个低斜坡风险的商业（Commercial / `C`）地块，并已全部标注在前端地图上（#1、#2、#3）。以下为各候选地块的规划及斜坡风险对比：\n\n| 编号 | 分区 | 高限 | 斜坡 | 风险 |\n| :---: | :---: | :---: | :---: | :---: |\n| **#1** | C(2) | 未标示 | 0 (0 Cat.1) | 中度制约风险 |\n| **#2** | C | 135 mPD | 0 (0 Cat.1) | 常规低风险 |\n| **#3** | C | 未标示 | 0 (0 Cat.1) | 常规低风险 |\n\n### 💡 空间合规顾问初筛简评：\n- **#1（上"
+    },
+    {
+      "id": "T04",
+      "category": "multi_turn_memory",
+      "lang": "en",
+      "description": "Multi-turn Stage 1 DD next-steps synthesis without redundant tool errors",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 11926,
+      "mode": "llm",
+      "tools_called": [],
+      "map_focus_count": 0,
+      "reply_preview": "For a Grade-A office acquisition in Central, Stage 0 spatial screening confirms the statutory zoning baseline (Commercial Column 1 *always permitted* with zero slope/monument constraints within 100m). \n\nBefore committing capital, you must execute the following **Stage 1 manual and professional due-diligence checks** ou"
+    }
+  ]
+}

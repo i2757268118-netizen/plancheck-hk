@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="PlanCheck HK System Architecture and Data Flow">
+  <defs>
+    <pattern id="hatchBg" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#215046" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowPine" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#215046"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C5397F"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#18322C" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="620" rx="14" fill="#FFFFFF"/>
+  <rect width="1200" height="620" rx="14" fill="url(#hatchBg)"/>
+  <rect x="1" y="1" width="1198" height="618" rx="13" fill="none" stroke="#BDD5D6" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 36)">
+    <circle cx="6" cy="11" r="4.5" fill="#C5397F"/>
+    <text x="20" y="16" font-family="Inter, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#18322C" letter-spacing="-0.3">PlanCheck HK</text>
+    <line x1="168" y1="3" x2="168" y2="19" stroke="#BDD5D6" stroke-width="1.5"/>
+    <text x="182" y="15" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#49665F" letter-spacing="1.2">STAGE 0 SPATIAL COMPLIANCE &amp; GROUNDED AI ARCHITECTURE</text>
+    <rect x="944" y="0" width="184" height="24" rx="12" fill="#FBF0F6" stroke="#C5397F" stroke-opacity="0.4"/>
+    <text x="1036" y="15.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#C5397F">EPSG:2326 · ZERO-HALLUCINATION</text>
+  </g>
+  <line x1="36" y1="74" x2="1164" y2="74" stroke="#DCE8E7" stroke-width="1"/>
+
+  <!-- COLUMN 1: Official CSDI Open Data & ETL -->
+  <g transform="translate(36, 98)">
+    <rect width="248" height="440" rx="12" fill="#F7FBFB" stroke="#BDD5D6" stroke-width="1.2" filter="url(#cardShadow)"/>
+    <text x="18" y="28" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#49665F" letter-spacing="1">01 · OFFICIAL HK CSDI DATA</text>
+    <text x="18" y="47" font-family="Inter, 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#18322C">4 Statutory Spatial Layers</text>
+
+    <!-- Data Cards -->
+    <g transform="translate(16, 64)">
+      <rect width="216" height="58" rx="8" fill="#FFFFFF" stroke="#DCE8E7"/>
+      <rect width="4" height="58" rx="2" fill="#215046"/>
+      <text x="14" y="21" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#18322C">OZP Statutory Zoning</text>
+      <text x="14" y="38" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#49665F">727 polygons · 15 base zones</text>
+      <text x="14" y="51" font-family="Inter, sans-serif" font-size="9.5" fill="#76918B">Col. 1 / Col. 2 Notes · PlanD</text>
+    </g>
+
+    <g transform="translate(16, 132)">
+      <rect width="216" height="58" rx="8" fill="#FFFFFF" stroke="#DCE8E7"/>
+      <rect width="4" height="58" rx="2" fill="#C5397F"/>
+      <text x="14" y="21" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#18322C">Building Height (BHC)</text>
+      <text x="14" y="38" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#C5397F">467 zones · 317 mPD · 10 NBA</text>
+      <text x="14" y="51" font-family="Inter, sans-serif" font-size="9.5" fill="#76918B">Statutory height &amp; Non-Building</text>
+    </g>
+
+    <g transform="translate(16, 200)">
+      <rect width="216" height="58" rx="8" fill="#FFFFFF" stroke="#DCE8E7"/>
+      <rect width="4" height="58" rx="2" fill="#215046"/>
+      <text x="14" y="21" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#18322C">CEDD Man-Made Slopes</text>
+      <text x="14" y="38" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#49665F">2,311 registered features</text>
+      <text x="14" y="51" font-family="Inter, sans-serif" font-size="9.5" fill="#76918B">CTL Cat. 1 · Height · Maint. Party</text>
+    </g>
+
+    <g transform="translate(16, 268)">
+      <rect width="216" height="58" rx="8" fill="#FFFFFF" stroke="#DCE8E7"/>
+      <rect width="4" height="58" rx="2" fill="#215046"/>
+      <text x="14" y="21" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#18322C">AMO Declared Monuments</text>
+      <text x="14" y="38" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#49665F">22 statutory boundaries</text>
+      <text x="14" y="51" font-family="Inter, sans-serif" font-size="9.5" fill="#76918B">Official AMO archive &amp; HIA flag</text>
+    </g>
+
+    <!-- ETL Pipeline Pill -->
+    <g transform="translate(16, 344)">
+      <rect width="216" height="78" rx="8" fill="#215046"/>
+      <text x="14" y="22" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#BDD5D6">ETL · scripts/prepare_data.py</text>
+      <text x="14" y="40" font-family="Inter, sans-serif" font-size="10.5" fill="#FFFFFF">• EsriJSON (HK1980) → WGS84</text>
+      <text x="14" y="55" font-family="Inter, sans-serif" font-size="10.5" fill="#FFFFFF">• 0 invalid geoms · R_* dedup</text>
+      <text x="14" y="70" font-family="Inter, sans-serif" font-size="10.5" fill="#FFFFFF">• Pilot bundle: 2.55 MB total</text>
+    </g>
+  </g>
+
+  <!-- COLUMN 2: Deterministic GIS & Grounded AI Core -->
+  <g transform="translate(324, 98)">
+    <!-- Top Box: Deterministic Spatial Engine -->
+    <rect width="286" height="204" rx="12" fill="#FFFFFF" stroke="#215046" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="18" y="28" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#215046" letter-spacing="1">02 · DETERMINISTIC GIS ENGINE</text>
+    <text x="18" y="48" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#18322C">spatial_engine.py</text>
+    <rect x="18" y="60" width="250" height="28" rx="6" fill="#F0F8F7"/>
+    <text x="30" y="78" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#215046">GeoPandas · Shapely · R-tree sindex</text>
+    <text x="18" y="109" font-family="Inter, sans-serif" font-size="11.5" fill="#18322C">• Cached pyproj WGS84 ↔ EPSG:2326</text>
+    <text x="18" y="129" font-family="Inter, sans-serif" font-size="11.5" fill="#18322C">• Exact metric buffers (50m – 300m)</text>
+    <text x="18" y="149" font-family="Inter, sans-serif" font-size="11.5" fill="#18322C">• Multi-site spatial filter (≥160m apart)</text>
+    <text x="18" y="169" font-family="Inter, sans-serif" font-size="11.5" fill="#18322C">• Rule-based LOW / MEDIUM / HIGH</text>
+    <rect x="18" y="179" width="116" height="16" rx="4" fill="#FBF0F6"/>
+    <text x="76" y="190.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600" fill="#C5397F">~28 ms / query</text>
+
+    <!-- Bottom Box: Grounded Dual-Mode AI Advisor -->
+    <g transform="translate(0, 232)">
+      <rect width="286" height="208" rx="12" fill="#FFFFFF" stroke="#C5397F" stroke-width="1.5" filter="url(#cardShadow)"/>
+      <text x="18" y="28" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#C5397F" letter-spacing="1">03 · GROUNDED AI ADVISOR</text>
+      <text x="18" y="48" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#18322C">agent_core.py</text>
+      <rect x="18" y="60" width="250" height="28" rx="6" fill="#FBF0F6"/>
+      <text x="30" y="78" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#C5397F">Gemini 3.5 Flash Lite · Tool Calling</text>
+      <text x="18" y="109" font-family="Inter, sans-serif" font-size="11.5" fill="#18322C">• Mode A: Stage 0 Memo + Offline Fallback</text>
+      <text x="18" y="129" font-family="Inter, sans-serif" font-size="11.5" fill="#18322C">• Mode B: analyze_site + search_pilot_sites</text>
+      <text x="18" y="149" font-family="Inter, sans-serif" font-size="11.5" fill="#18322C">• Guardrails: Stage 0 vs. Stage 1 DD</text>
+      <text x="18" y="169" font-family="Inter, sans-serif" font-size="11.5" fill="#18322C">• 22s hard timeout · 429 graceful fallback</text>
+      <rect x="18" y="180" width="166" height="18" rx="4" fill="#215046"/>
+      <text x="101" y="192.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600" fill="#FFFFFF">24-Case Eval Harness Verified</text>
+    </g>
+  </g>
+
+  <!-- COLUMN 3: FastAPI Service & Guardrails -->
+  <g transform="translate(650, 98)">
+    <rect width="218" height="440" rx="12" fill="#F7FBFB" stroke="#BDD5D6" stroke-width="1.2" filter="url(#cardShadow)"/>
+    <text x="18" y="28" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#49665F" letter-spacing="1">04 · API &amp; CLOUD EDGE</text>
+    <text x="18" y="48" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#18322C">server.py (FastAPI)</text>
+
+    <g transform="translate(14, 68)">
+      <rect width="190" height="44" rx="7" fill="#FFFFFF" stroke="#DCE8E7"/>
+      <text x="12" y="19" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#215046">POST /api/analyze</text>
+      <text x="12" y="34" font-family="Inter, sans-serif" font-size="9.5" fill="#76918B">0-LLM deterministic check</text>
+    </g>
+    <g transform="translate(14, 122)">
+      <rect width="190" height="44" rx="7" fill="#FFFFFF" stroke="#DCE8E7"/>
+      <text x="12" y="19" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#C5397F">POST /api/chat</text>
+      <text x="12" y="34" font-family="Inter, sans-serif" font-size="9.5" fill="#76918B">Tool trace + map_focus pins</text>
+    </g>
+    <g transform="translate(14, 176)">
+      <rect width="190" height="44" rx="7" fill="#FFFFFF" stroke="#DCE8E7"/>
+      <text x="12" y="19" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#C5397F">POST /api/report</text>
+      <text x="12" y="34" font-family="Inter, sans-serif" font-size="9.5" fill="#76918B">EN/ZH Stage 0 Memo (.md)</text>
+    </g>
+    <g transform="translate(14, 230)">
+      <rect width="190" height="44" rx="7" fill="#FFFFFF" stroke="#DCE8E7"/>
+      <text x="12" y="19" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#215046">GET /api/layers/*</text>
+      <text x="12" y="34" font-family="Inter, sans-serif" font-size="9.5" fill="#76918B">24h Cache + GZip (-75% size)</text>
+    </g>
+    <g transform="translate(14, 284)">
+      <rect width="190" height="44" rx="7" fill="#FFFFFF" stroke="#DCE8E7"/>
+      <text x="12" y="19" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#49665F">GET /health</text>
+      <text x="12" y="34" font-family="Inter, sans-serif" font-size="9.5" fill="#76918B">Render Singapore healthcheck</text>
+    </g>
+
+    <g transform="translate(14, 344)">
+      <rect width="190" height="78" rx="8" fill="#18322C"/>
+      <text x="12" y="22" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#BDD5D6">PRODUCTION GUARDS</text>
+      <text x="12" y="40" font-family="Inter, sans-serif" font-size="10" fill="#FFFFFF">• Per-IP 40 req/hr AI limit</text>
+      <text x="12" y="55" font-family="Inter, sans-serif" font-size="10" fill="#FFFFFF">• GZipMiddleware (-75%)</text>
+      <text x="12" y="70" font-family="Inter, sans-serif" font-size="10" fill="#FFFFFF">• Docker + render.yaml CI/CD</text>
+    </g>
+  </g>
+
+  <!-- COLUMN 4: Architectural WebGL Frontend -->
+  <g transform="translate(908, 98)">
+    <rect width="256" height="440" rx="12" fill="#FFFFFF" stroke="#215046" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="18" y="28" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#215046" letter-spacing="1">05 · ARCHITECTURAL WEBGL UI</text>
+    <text x="18" y="48" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#18322C">MapLibre GL JS 4.7</text>
+
+    <g transform="translate(16, 68)">
+      <rect width="224" height="78" rx="8" fill="#F7FBFB" stroke="#DCE8E7"/>
+      <text x="12" y="21" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#18322C">0ms Tri-Theme Cartography</text>
+      <text x="12" y="39" font-family="Inter, sans-serif" font-size="10" fill="#49665F">• Light Drafting (Retina 2x Hatch)</text>
+      <text x="12" y="54" font-family="Inter, sans-serif" font-size="10" fill="#49665F">• Dark HUD + Height-Graded 3D</text>
+      <text x="12" y="69" font-family="Inter, sans-serif" font-size="10" fill="#49665F">• Crystal-Clear Satellite Mode</text>
+    </g>
+
+    <g transform="translate(16, 158)">
+      <rect width="224" height="84" rx="8" fill="#FBF0F6" stroke="#C5397F" stroke-opacity="0.35"/>
+      <text x="12" y="21" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#C5397F">Interactive Spatial UX</text>
+      <text x="12" y="39" font-family="Inter, sans-serif" font-size="10" fill="#18322C">• 0ms Optimistic Slope Highlight</text>
+      <text x="12" y="54" font-family="Inter, sans-serif" font-size="10" fill="#18322C">• Multi-Select Legend Isolation</text>
+      <text x="12" y="69" font-family="Inter, sans-serif" font-size="10" fill="#18322C">• #1 #2 #3 Chat ↔ Map Linking</text>
+    </g>
+
+    <g transform="translate(16, 254)">
+      <rect width="224" height="84" rx="8" fill="#F7FBFB" stroke="#DCE8E7"/>
+      <text x="12" y="21" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#18322C">Dual-Mode AI Workspace</text>
+      <text x="12" y="39" font-family="Inter, sans-serif" font-size="10" fill="#49665F">• Draggable Liquid-Glass Orb</text>
+      <text x="12" y="54" font-family="Inter, sans-serif" font-size="10" fill="#49665F">• Float ↔ Dock Right Panel Toggle</text>
+      <text x="12" y="69" font-family="Inter, sans-serif" font-size="10" fill="#49665F">• EN / 中 Full Bilingual Switch</text>
+    </g>
+
+    <g transform="translate(16, 350)">
+      <rect width="224" height="72" rx="8" fill="#F0F8F7" stroke="#BDD5D6"/>
+      <text x="12" y="21" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#215046">Field Productivity Tools</text>
+      <text x="12" y="39" font-family="Inter, sans-serif" font-size="10" fill="#49665F">• 18 HK Landmarks + Live Geocode</text>
+      <text x="12" y="54" font-family="Inter, sans-serif" font-size="10" fill="#49665F">• Local Bookmarks &amp; Shareable URL</text>
+    </g>
+  </g>
+
+  <!-- ARROWS BETWEEN COLUMNS -->
+  <!-- Data -> GIS Engine -->
+  <line x1="284" y1="200" x2="320" y2="200" stroke="#215046" stroke-width="2" marker-end="url(#arrowPine)"/>
+  <!-- GIS <-> AI Bidirectional Function Calling -->
+  <line x1="467" y1="302" x2="467" y2="326" stroke="#C5397F" stroke-width="2" marker-start="url(#arrowRose)" marker-end="url(#arrowRose)"/>
+  <rect x="404" y="305" width="126" height="16" rx="4" fill="#FFFFFF"/>
+  <text x="467" y="316" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" font-weight="600" fill="#C5397F">Tool Calling JSON</text>
+  <!-- GIS -> FastAPI -->
+  <line x1="610" y1="200" x2="646" y2="200" stroke="#215046" stroke-width="2" marker-end="url(#arrowPine)"/>
+  <!-- AI -> FastAPI -->
+  <line x1="610" y1="420" x2="646" y2="420" stroke="#C5397F" stroke-width="2" marker-end="url(#arrowRose)"/>
+  <!-- FastAPI <-> WebGL Frontend -->
+  <line x1="868" y1="260" x2="904" y2="260" stroke="#215046" stroke-width="2" marker-start="url(#arrowPine)" marker-end="url(#arrowPine)"/>
+  <line x1="868" y1="360" x2="904" y2="360" stroke="#C5397F" stroke-width="2" marker-start="url(#arrowRose)" marker-end="url(#arrowRose)"/>
+
+  <!-- Bottom Footer Bar -->
+  <g transform="translate(36, 560)">
+    <rect width="1128" height="38" rx="8" fill="#F7FBFB" stroke="#DCE8E7"/>
+    <text x="16" y="23" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#215046">SCOPE BOUNDARY</text>
+    <text x="142" y="23" font-family="Inter, 'PingFang SC', sans-serif" font-size="11" fill="#49665F">Stage 0 Spatial Pre-Screening (OZP · BHC · CEDD · AMO)  |  Land Lease, Plot Ratio, GFA &amp; Valuation explicitly deferred to Stage 1 DD</text>
+    <text x="1112" y="23" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#C5397F">plancheck-hk.onrender.com</text>
+  </g>
+</svg>

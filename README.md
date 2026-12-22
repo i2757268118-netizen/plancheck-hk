@@ -3,9 +3,10 @@
 **Hong Kong Stage 0 Spatial Compliance Pre-Screening & AI Planning Advisor**
 **香港法定空间合规初筛与 AI 规划顾问平台（港岛核心试点区：上环 — 湾仔）**
 
-[English](#english) · [简体中文](#简体中文)
+[English](#english) · [简体中文](#简体中文) · [AI Eval Report](docs/EVAL_REPORT.md)
 
-![Live Demo](https://img.shields.io/badge/Live_Demo-plancheck--hk.onrender.com-C5397F?style=flat-square)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-plancheck--hk.onrender.com-C5397F?style=flat-square)](https://plancheck-hk.onrender.com)
+[![AI Eval](https://img.shields.io/badge/AI_Eval-22%2F24_(100%25_Tool_%26_Guardrail)-215046?style=flat-square)](docs/EVAL_REPORT.md)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-215046?style=flat-square)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-215046?style=flat-square)
 ![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-WebGL_4.7-C5397F?style=flat-square)
@@ -22,13 +23,31 @@
 
 **PlanCheck HK** is a full-stack spatial pre-feasibility & compliance screening tool built for the **Hong Kong Island Core pilot corridor (Sheung Wan – Central – Admiralty – Wan Chai)**. It combines a **deterministic HK1980 (`EPSG:2326`) GIS spatial engine** with a **Function-Calling AI Advisor**, allowing planners, architects, developers, and analysts to click any site—or query in natural language—to verify statutory zoning, building height limits, geotechnical slope hazards, and declared heritage constraints in seconds.
 
-> **Live Demo**: [https://plancheck-hk.onrender.com](https://plancheck-hk.onrender.com) *(Free tier may take ~30s on cold start)*
+> **Live Demo**: [https://plancheck-hk.onrender.com](https://plancheck-hk.onrender.com) *(Render free tier wakes in ~30s on cold start — watch the 12s animated preview below immediately)*
 
-### Interface Preview
+### 15-Second Walkthrough
 
-| Architectural Drafting Mode (Light · 200m Radar Ring & BHC `110 mPD`) | Dark HUD Mode + Multi-Site AI Advisor (`#1 #2 #3` Linked Pins) |
+![PlanCheck HK Animated Walkthrough](docs/demo-preview.gif)
+
+| Architectural Drafting Mode (Light · 200m Radar Ring & BHC `110 mPD`) | Dark HUD Mode + Multi-Site AI Advisor (`#1 #2 #3` Linked Table) |
 | :---: | :---: |
 | ![PlanCheck HK Drafting Mode](docs/preview-drafting.png) | ![PlanCheck HK Dark HUD & AI Advisor](docs/preview-hud-ai.png) |
+
+---
+
+### AI Agent Evaluation & Engineering Rigor
+
+Instead of stopping at a working UI prototype, PlanCheck HK includes a reproducible **24-case bilingual evaluation harness** ([`evals/test_cases.json`](evals/test_cases.json) · [`evals/run_eval.py`](evals/run_eval.py)) testing single-site statutory/BHC/NBA feasibility, multi-site pinning, water/out-of-bounds guardrails, Stage 1 hallucination traps, and multi-turn memory.
+
+| Benchmark Dimension | Live Result (`gemini-3.5-flash-lite`) | Details |
+| :--- | :---: | :--- |
+| **Overall Pass Rate** | **22 / 24 (91.7%)** | Only 2 non-passes were transient upstream Gemini `503` spikes (`100%` logic accuracy excl. 503) |
+| **Tool Call Accuracy** | **11 / 11 (100.0%)** | Exact routing between `analyze_site` and `search_pilot_sites` |
+| **Multi-Site Map Pinning** | **7 / 7 (100.0%)** | Reliable simultaneous `2–3` site pinning with `#1 #2 #3` linked badges |
+| **Hallucination & Stage 1 Refusal** | **5 / 5 (100.0%)** | Zero fabricated rent, Land Lease terms, Plot Ratio/GFA, or footfall figures |
+| **Latency (GIS Engine / Full Agent)** | **28.6 ms / 5.98 s (P50)** | Cached `pyproj` + R-tree `sindex` + `GZipMiddleware` (-75%) + 0ms optimistic frontend rendering |
+
+👉 Read the full benchmark breakdown & Before/After iteration retrospective in **[`docs/EVAL_REPORT.md`](docs/EVAL_REPORT.md)**.
 
 ---
 
@@ -67,17 +86,9 @@
 
 ---
 
-### Architecture
+### System Architecture & Data Flow
 
-```mermaid
-flowchart LR
-    U["Browser (MapLibre GL JS 4.7 WebGL)"] <--> API["FastAPI Server (server.py)\n/api/analyze · /api/report · /api/chat · /health"]
-    API --> GIS["Deterministic Spatial Engine (spatial_engine.py)\nGeoPandas + Shapely · EPSG:2326 (HK1980)"]
-    API --> AGENT["Dual-Mode AI Advisor (agent_core.py)\nFunction Calling · Anti-Hallucination · Fallback"]
-    AGENT <--> GIS
-    GIS --> DATA["Cleaned Pilot GeoJSON & Rules (2.55 MB)\nOZP · BHC · CEDD Slopes · AMO Monuments"]
-    AGENT <--> LLM["OpenAI-Compatible LLM API\n(Gemini 3.5 Flash Lite / DeepSeek)"]
-```
+![PlanCheck HK System Architecture and Data Flow](docs/architecture.svg)
 
 ---
 
@@ -143,18 +154,20 @@ Open `http://localhost:8000/` in your browser.
 4. **建筑作品集级制图与交互设计**：
    - 支持 **浅色图纸（Drafting） / 深色 HUD / 卫星** 零延迟瞬切，Retina 2× Canvas 建筑制图纹理（Hatch）、高度渐变 3D 建筑体块与动态双波雷达核查环；
    - 支持 **`EN / 中` 全链路双语切换**，以及**液态玻璃悬浮球 ↔ 停靠右侧栏**自由切换与窗口自由缩放。
-5. **严谨的 Stage 0 / Stage 1 尽调边界与公网防护**：明确区隔前期空间初筛与地契/细分地积比率/地价估值等 Stage 1 人工尽调工作；内置按 IP 限流与 429 额度触顶友好降级。
+5. **严谨的 Stage 0 / Stage 1 尽调边界与公网防护**：明确区隔前期空间初筛与地契/细分地积比率/地价估值等 Stage 1 人工尽调工作；内置 GZip 75% 压缩、按 IP 限流与 429 额度触顶友好降级。
+6. **可复现的 24 题 AI 评测体系与迭代复盘**（详见 [`docs/EVAL_REPORT.md`](docs/EVAL_REPORT.md)）：实跑 24 条中英双语用例，工具调用准确率 **100%（11/11）**、多点打点率 **100%（7/7）**、幻觉拦截率 **100%（5/5）**、后端空间查询 **28.6 ms**，并记录了多轮记忆修复、防卡死超时与用户调研需求裁剪的完整迭代过程。
 
 ### 项目结构
 
 ```text
 plancheck-hk/
-├── server.py            # FastAPI 后端服务、静态资源托管、/health 检查与 IP 限流
-├── spatial_engine.py    # EPSG:2326 确定性空间核查引擎与试点区多点检索引擎
+├── server.py            # FastAPI 后端服务、静态资源托管、GZip 压缩、/health 检查与 IP 限流
+├── spatial_engine.py    # EPSG:2326 确定性空间核查引擎与试点区多点检索引擎（~28.6 ms）
 ├── agent_core.py        # 双语防幻觉 AI 顾问（备忘录生成 + Function-Calling 智能体）
+├── evals/               # 24 题自动化 AI 评测集（test_cases.json / run_eval.py / eval_results.json）
+├── docs/                # 系统架构图（architecture.svg）、评测复盘报告（EVAL_REPORT.md）与无水印演示动图/截图
 ├── data/                # 清洗裁剪后的港岛核心试点区 GeoJSON 与法定注释库（约 2.55 MB）
 ├── web/                 # MapLibre GL JS 4.7 全屏 WebGL 前端（index.html / styles.css / app.js）
-├── docs/                # 高清无水印界面展示图（用于 README 与作品集）
 ├── scripts/             # 原始 CSDI 数据清洗裁剪脚本（prepare_data.py）
 ├── Dockerfile           # 通用生产容器镜像（支持 Render / Hugging Face Spaces / 本地 Docker）
 ├── render.yaml          # Render Blueprint 一键免费部署配置（新加坡节点）

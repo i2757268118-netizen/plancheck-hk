@@ -2163,20 +2163,27 @@ html[data-theme="dark"] .ai-orb-core {
 .chat-bubble table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 10.5px;
-  margin: 8px 0;
-  display: block;
-  overflow-x: auto;
+  font-size: 10px;
+  line-height: 1.38;
+  margin: 7px 0;
+  table-layout: auto;
 }
 .chat-bubble th, .chat-bubble td {
   border: 1px solid var(--border-soft);
-  padding: 4px 6px;
+  padding: 4px 5px;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
+  vertical-align: top;
 }
 .chat-bubble th {
   background: var(--surface-subtle);
   font-weight: 600;
+  white-space: nowrap;
+}
+.chat-bubble td:first-child,
+.chat-bubble th:first-child {
+  white-space: nowrap;
 }
 .chat-bubble ul, .chat-bubble ol { padding-left: 16px; margin: 5px 0 6px 0; }
 .chat-bubble li { margin-bottom: 3px; }

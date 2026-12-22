@@ -91,8 +91,8 @@ def _build_client(cfg: dict[str, str] | None = None) -> tuple[OpenAI, str]:
     return client, cfg["model"]
 
 
-def _call_with_retry(fn, retries: int = 2):
-    """Retry once on brief transient 5xx/rate-limit errors; fail fast on timeouts."""
+def _call_with_retry(fn, retries: int = 3):
+    """Retry up to twice on transient 503/5xx/429 upstream spikes; fail fast on timeouts."""
     last_exc = None
     for attempt in range(retries):
         try:
@@ -105,7 +105,7 @@ def _call_with_retry(fn, retries: int = 2):
             transient = any(code in msg for code in ("429", "500", "502", "503", "504", "connection"))
             if not transient or attempt == retries - 1:
                 raise
-            time.sleep(0.9 * (attempt + 1))
+            time.sleep(1.0 * (attempt + 1))
     raise last_exc  # pragma: no cover
 
 
@@ -240,7 +240,7 @@ AGENT_SYSTEM_PROMPT = f"""你是 PlanCheck HK 的 AI 空间合规顾问（面向
 2. **当前选中点位强联动问答**：
    - 如果下方附带【当前地图已选中点位完整档案】，当用户问“我这个点位做 XX 可以吗 / Can I develop XX here?”时，**直接结合该地块的法定注释（Column 1 vs Column 2 s.16 TPB vs s.12A rezoning）、法定建筑高限（mPD/Storeys/NBA）、斜坡与古迹制约给出专业结论**；仅在需要更换半径或查询其他点位时再调用工具。
 3. **严禁编造系统外数据**：当前系统覆盖 Stage 0 官方空间图层（OZP、BHC 高限、CEDD 斜坡、AMO 古迹）。若用户问月租、房价、地积比率具体数值、地契条款或人流量等未接入指标，必须**诚实拒绝编造**并说明属于 Stage 1 人工尽调范围。
-4. **对比类问题与编号联动**：多点推荐或对比时用简洁 Markdown 表格呈现（含编号、图则、分区、高限 BHC、斜坡、古迹与风险评级），并务必按地图标注顺序用 **`#1`、`#2`、`#3`** 标注每个候选点位（前端会自动渲染为可点击飞往地图的双向联动标签）。"""
+4. **对比类问题与编号联动**：多点推荐或对比时用**极简窄列 Markdown 表格**呈现（避免横向滚动条截断）：中文表头固定用 `编号 | 分区 | 高限 | 斜坡 | 风险`，英文表头固定用 `# | Zone | BHC | Slopes | Risk`（高限直接写 `110 mPD` / `No Limit` / `NBA`，斜坡写 `0` 或 `12 (8 Cat.1)`），并务必按地图标注顺序用 **`#1`、`#2`、`#3`** 标注每个候选点位（前端会自动渲染为可点击飞往地图的双向联动标签）。"""
 
 
 def _slim_site_payload_for_llm(site_data: dict[str, Any]) -> dict[str, Any]:
