@@ -18,6 +18,8 @@ const I18N = {
     infoScopeV: "港岛核心区（上环—湾仔）",
     infoCrsK: "量测坐标系",
     infoSrcK: "官方数据源",
+    infoDateK: "数据版本",
+    infoDateV: "2026-01 官方快照",
     infoStageK: "尽调阶段",
     infoModelK: "智能体引擎",
     infoNote: "Stage 0 空间初筛覆盖法定分区（OZP）、法定高限（BHC mPD/层数/NBA）、注册斜坡（CEDD）及法定古迹（AMO）；地契条款、细分地积比率与市场估值须于 Stage 1 另行核实。",
@@ -67,6 +69,7 @@ const I18N = {
     metricSlopes: "斜坡",
     metricCat1: "1类高后果",
     metricCat1Sub: "CTL Cat. 1",
+    metricCat1Tip: "香港土力工程处 (CEDD/GEO) 生命后果第 1 类：一旦发生山泥倾泻，将直接威胁住宅、学校或主要干道生命安全的最高风险等级斜坡（基于工程台账而非 DEM 坡度）。",
     metricHer: "法定古迹",
     nearest: "最近",
     noRecord: "无记录",
@@ -126,6 +129,8 @@ const I18N = {
     infoScopeV: "HK Island Core (Sheung Wan–Wan Chai)",
     infoCrsK: "Metric CRS",
     infoSrcK: "Official Data",
+    infoDateK: "Data Vintage",
+    infoDateV: "CSDI 2026-01 Snapshot",
     infoStageK: "DD Stage",
     infoModelK: "AI Engine",
     infoNote: "Stage 0 Spatial Screening covers OZP Zoning, Building Height Control (mPD / Storeys / NBA), CEDD Slopes, and AMO Monuments. Land Lease, Plot Ratio & valuation require Stage 1 DD.",
@@ -175,6 +180,7 @@ const I18N = {
     metricSlopes: "Slopes",
     metricCat1: "CTL Cat. 1",
     metricCat1Sub: "High Priority",
+    metricCat1Tip: "CEDD / GEO Consequence-to-Life Category 1: Highest risk tier where man-made slope failure directly threatens residential buildings, schools, or major roads (official registry, not DEM).",
     metricHer: "Monuments",
     nearest: "Nearest",
     noRecord: "None",
@@ -1355,11 +1361,11 @@ function applyModeAndTheme() {
 
   // Keep Victoria Harbour seamless in light mode; subtle non-crushing veil in dark/sat
   map.setPaintProperty("pilot-mask-fill", "fill-color", dark ? "#0B0E14" : "#FFFFFF");
-  map.setPaintProperty("pilot-mask-fill", "fill-opacity", mode === "satellite" ? 0.28 : dark ? 0.22 : 0.0);
-  map.setPaintProperty("pilot-bounds-line", "line-color", dark ? "rgba(255,255,255,0.45)" : "#849C99");
-  map.setPaintProperty("pilot-bounds-line", "line-opacity", 0.45);
+  map.setPaintProperty("pilot-mask-fill", "fill-opacity", mode === "satellite" ? 0.16 : dark ? 0.22 : 0.0);
+  map.setPaintProperty("pilot-bounds-line", "line-color", dark ? "rgba(255,255,255,0.52)" : "#849C99");
+  map.setPaintProperty("pilot-bounds-line", "line-opacity", 0.5);
   if (map.getLayer("pilot-bounds-tag-layer")) {
-    map.setPaintProperty("pilot-bounds-tag-layer", "text-color", dark ? "#9BA6B4" : "#64827D");
+    map.setPaintProperty("pilot-bounds-tag-layer", "text-color", dark ? "#CBD5E1" : "#64827D");
     map.setPaintProperty("pilot-bounds-tag-layer", "text-halo-color", dark ? "#12161C" : "#FFFFFF");
   }
 
@@ -1368,42 +1374,50 @@ function applyModeAndTheme() {
     map.moveLayer("building", mode === "hud" ? "ozp-pattern" : "pilot-mask-fill");
   }
 
-  // OZP fills, Hatch patterns & lines
+  // OZP fills, Hatch patterns & lines (Crystal-clear de-fogged Satellite mode: crisp boundaries only, no milky hatch!)
   const isRoadOrWater = ["in", ["get", "ZONE_BASE"], ["literal", ["MRDJ", "NPPS", "MB"]]];
   const isCommercial = ["==", ["get", "ZONE_BASE"], "C"];
   map.setPaintProperty("ozp-fill", "fill-color", getOzpFillExpr(dark));
   map.setPaintProperty("ozp-fill", "fill-opacity", [
     "case",
     ["boolean", ["feature-state", "hover"], false],
-    mode === "satellite" ? 0.58 : dark ? 0.86 : 0.86,
+    mode === "satellite" ? 0.28 : dark ? 0.86 : 0.86,
     isRoadOrWater,
-    0.04,
+    mode === "satellite" ? 0.02 : 0.04,
     isCommercial,
-    mode === "satellite" ? 0.42 : dark ? 0.76 : 0.62,
-    mode === "satellite" ? 0.30 : dark ? 0.68 : 0.72,
+    mode === "satellite" ? 0.12 : dark ? 0.76 : 0.62,
+    mode === "satellite" ? 0.09 : dark ? 0.68 : 0.72,
   ]);
   map.setPaintProperty("ozp-pattern", "fill-pattern", getOzpPatternExpr(dark));
-  map.setPaintProperty("ozp-pattern", "fill-opacity", mode === "satellite" ? 0.52 : dark ? 0.94 : 0.92);
+  map.setPaintProperty("ozp-pattern", "fill-opacity", mode === "satellite" ? 0.0 : dark ? 0.94 : 0.92);
   map.setPaintProperty("ozp-line", "line-color", [
     "case",
     ["boolean", ["feature-state", "hover"], false],
     alert,
-    dark ? "rgba(255,255,255,0.70)" : "#849C99",
+    mode === "satellite" ? "rgba(255,255,255,0.82)" : dark ? "rgba(255,255,255,0.70)" : "#849C99",
+  ]);
+  map.setPaintProperty("ozp-line", "line-width", [
+    "case",
+    ["boolean", ["feature-state", "hover"], false],
+    2.4,
+    isRoadOrWater,
+    0.2,
+    mode === "satellite" ? 1.05 : 0.75,
   ]);
 
   // Heritage outlines
   map.setPaintProperty("heritage-fill", "fill-color", dark ? "#FFFFFF" : "#215046");
-  map.setPaintProperty("heritage-fill", "fill-opacity", dark ? 0.16 : 0.14);
+  map.setPaintProperty("heritage-fill", "fill-opacity", mode === "satellite" ? 0.14 : dark ? 0.16 : 0.14);
   map.setPaintProperty("heritage-line", "line-color", dark ? "#FFFFFF" : "#215046");
 
   // Background slopes
   map.setPaintProperty("slopes-other", "circle-color", dark ? "#CBD5E1" : "#5B7770");
   map.setLayoutProperty("slopes-cat1", "icon-image", dark ? "tri-cat1-dk" : "tri-cat1-lt");
 
-  // Active slopes (borderless pure white dots in Dark HUD, clean borderless pine dots in Light)
+  // Active slopes (zoom-responsive dots so dense slopes stay crisp across all zoom levels)
   map.setPaintProperty("active-slopes-other", "circle-color", dark ? "#FFFFFF" : "#215046");
   map.setPaintProperty("active-slopes-other", "circle-stroke-width", 0);
-  map.setPaintProperty("active-slopes-other", "circle-radius", dark ? 3.4 : 3.5);
+  map.setPaintProperty("active-slopes-other", "circle-radius", ["interpolate", ["linear"], ["zoom"], 13, 1.8, 15, 2.8, 17, 3.8]);
   map.setPaintProperty("selection-ring-fill", "fill-color", alert);
   map.setPaintProperty("selection-ring-fill", "fill-opacity", dark ? 0.16 : 0.11);
   map.setPaintProperty("selection-ring-line", "line-color", alert);
@@ -1833,7 +1847,7 @@ function renderSitePanel(data) {
         <div class="metric-sub">${esc(slopeSub)}</div>
       </div>
       <div class="metric-cell">
-        <div class="metric-label">${esc(t("metricCat1"))}</div>
+        <div class="metric-label">${esc(t("metricCat1"))}<span class="metric-help" data-tip="${esc(t("metricCat1Tip"))}" aria-label="CTL Cat. 1 Definition">?</span></div>
         <div class="metric-val ${s.cat1_count > 0 ? "is-alert" : ""}">${s.cat1_count}</div>
         <div class="metric-sub">${esc(t("metricCat1Sub"))}</div>
       </div>
