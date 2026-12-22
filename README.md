@@ -5,6 +5,7 @@
 
 [English](#english) · [简体中文](#简体中文)
 
+![Live Demo](https://img.shields.io/badge/Live_Demo-plancheck--hk.onrender.com-C5397F?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-215046?style=flat-square)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-215046?style=flat-square)
 ![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-WebGL_4.7-C5397F?style=flat-square)
@@ -21,7 +22,13 @@
 
 **PlanCheck HK** is a full-stack spatial pre-feasibility & compliance screening tool built for the **Hong Kong Island Core pilot corridor (Sheung Wan – Central – Admiralty – Wan Chai)**. It combines a **deterministic HK1980 (`EPSG:2326`) GIS spatial engine** with a **Function-Calling AI Advisor**, allowing planners, architects, developers, and analysts to click any site—or query in natural language—to verify statutory zoning, building height limits, geotechnical slope hazards, and declared heritage constraints in seconds.
 
-> **Live Demo**: _Add your Render / Hugging Face Spaces URL here after deployment_
+> **Live Demo**: [https://plancheck-hk.onrender.com](https://plancheck-hk.onrender.com) *(Free tier may take ~30s on cold start)*
+
+### Interface Preview
+
+| Architectural Drafting Mode (Light · 200m Radar Ring & BHC `110 mPD`) | Dark HUD Mode + Multi-Site AI Advisor (`#1 #2 #3` Linked Pins) |
+| :---: | :---: |
+| ![PlanCheck HK Drafting Mode](docs/preview-drafting.png) | ![PlanCheck HK Dark HUD & AI Advisor](docs/preview-hud-ai.png) |
 
 ---
 
@@ -78,7 +85,7 @@ flowchart LR
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/<your-username>/plancheck-hk.git
+git clone https://github.com/i2757268118-netizen/plancheck-hk.git
 cd plancheck-hk
 
 # 2. Create virtual environment & install dependencies
@@ -122,6 +129,8 @@ Open `http://localhost:8000/` in your browser.
 
 ### 项目简介
 
+> **在线体验（Live Demo）**：[https://plancheck-hk.onrender.com](https://plancheck-hk.onrender.com) *（Render 免费版若休眠首次唤醒约需 30 秒，唤醒后秒开）*
+
 **PlanCheck HK** 是一款面向 **香港港岛核心区（上环 — 中环 — 金钟 — 湾仔）** 的 **Stage 0 空间合规初筛与 AI 规划顾问系统**。项目将 **HK1980（`EPSG:2326`）确定性空间计算引擎** 与 **Function-Calling 智能体** 深度结合，支持点击地图任意点位或直接自然语言提问，在秒级完成法定规划分区（OZP）、法定建筑高限（BHC）、注册人造斜坡（CEDD）及法定古迹（AMO）四维合规核查。
 
 ### 核心亮点
@@ -145,6 +154,7 @@ plancheck-hk/
 ├── agent_core.py        # 双语防幻觉 AI 顾问（备忘录生成 + Function-Calling 智能体）
 ├── data/                # 清洗裁剪后的港岛核心试点区 GeoJSON 与法定注释库（约 2.55 MB）
 ├── web/                 # MapLibre GL JS 4.7 全屏 WebGL 前端（index.html / styles.css / app.js）
+├── docs/                # 高清无水印界面展示图（用于 README 与作品集）
 ├── scripts/             # 原始 CSDI 数据清洗裁剪脚本（prepare_data.py）
 ├── Dockerfile           # 通用生产容器镜像（支持 Render / Hugging Face Spaces / 本地 Docker）
 ├── render.yaml          # Render Blueprint 一键免费部署配置（新加坡节点）
