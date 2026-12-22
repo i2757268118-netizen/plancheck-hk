@@ -23,10 +23,18 @@ const I18N = {
     infoStageK: "尽调阶段",
     infoModelK: "智能体引擎",
     infoNote: "Stage 0 空间初筛覆盖法定分区（OZP）、法定高限（BHC mPD/层数/NBA）、注册斜坡（CEDD）及法定古迹（AMO）；地契条款、细分地积比率与市场估值须于 Stage 1 另行核实。",
-    searchPlaceholder: "搜索片区或输入经纬度…",
-    dropdownHeading: "推荐参考地块",
-    dropdownHint: "按 Enter 跳转输入坐标",
+    searchPlaceholder: "搜索香港地标、片区或经纬度…",
+    savedHeading: "★ 已收藏点位",
+    dropdownHeading: "香港地标与参考点位",
+    dropdownHint: "按 Enter 搜索试点区地名或跳转坐标",
+    toastCopied: "已复制当前点位分享链接",
+    toastSaved: "已收藏此点位（可在搜索框查看）",
+    toastUnsaved: "已取消收藏",
+    toastNotFound: "试点区内未找到该地名，可尝试输入经纬度",
+    chatTimeout: "请求超时（可能正在唤醒云端或网络波动），请重新发送一次，不会影响之前的对话记忆。",
+    chatNeedSite: "当前未选中试点区内的有效陆地点位——请先点击地图虚线框内的任意地块，再提问「这里能建什么」哦！",
     legendTitle: "LEGEND · 图例",
+    legendClear: "清除",
     legC: "商业 C",
     legRA: "住宅 R(A)",
     legRB: "住宅 R(B/C)",
@@ -134,10 +142,18 @@ const I18N = {
     infoStageK: "DD Stage",
     infoModelK: "AI Engine",
     infoNote: "Stage 0 Spatial Screening covers OZP Zoning, Building Height Control (mPD / Storeys / NBA), CEDD Slopes, and AMO Monuments. Land Lease, Plot Ratio & valuation require Stage 1 DD.",
-    searchPlaceholder: "Search district or lat, lon…",
-    dropdownHeading: "REFERENCE SITES",
-    dropdownHint: "Press Enter to jump to coordinates",
+    searchPlaceholder: "Search HK landmark, street or lat, lon…",
+    savedHeading: "★ SAVED SITES",
+    dropdownHeading: "HK LANDMARKS & REFERENCE SITES",
+    dropdownHint: "Press Enter to search pilot place or coordinates",
+    toastCopied: "Shareable site link copied",
+    toastSaved: "Site saved (view in Search dropdown)",
+    toastUnsaved: "Removed from saved sites",
+    toastNotFound: "Place not found inside pilot area; try lat, lon",
+    chatTimeout: "Request timed out (cloud wake-up or network hiccup). Please retry — your chat memory is safe.",
+    chatNeedSite: "No valid land site is currently selected. Please click any land zone inside the pilot boundary first!",
     legendTitle: "LEGEND",
+    legendClear: "Clear",
     legC: "Comm. C",
     legRA: "Res. R(A)",
     legRB: "Res. R(B/C)",
@@ -235,6 +251,27 @@ const I18N = {
   },
 };
 
+const HK_LANDMARKS = [
+  { key: "wanchai_core", name_zh: "湾仔核心混合区（皇后大道东）", name_en: "Wan Chai (Queen's Road East)", lat: 22.2755, lon: 114.1725, kw: "wanchai wan chai 湾仔 皇后大道东" },
+  { key: "central_core", name_zh: "中环核心商业区（德辅道中）", name_en: "Central CBD (Des Voeux Rd C)", lat: 22.2811, lon: 114.1578, kw: "central cbd 中环 德辅道中" },
+  { key: "midlevels_slope", name_zh: "半山坡地敏感区（坚尼地道）", name_en: "Mid-Levels Slope Zone (Kennedy Rd)", lat: 22.2740, lon: 114.1585, kw: "mid-levels midlevels 半山 坚尼地道" },
+  { key: "ifc", name_zh: "国际金融中心 (IFC)", name_en: "IFC · International Finance Centre", lat: 22.2855, lon: 114.1581, kw: "ifc 国际金融中心 中环海滨" },
+  { key: "pacific_place", name_zh: "太古广场 · 金钟", name_en: "Pacific Place · Admiralty", lat: 22.2775, lon: 114.1653, kw: "pacific place admiralty 太古广场 金钟" },
+  { key: "boc_tower", name_zh: "中银大厦 · 中环", name_en: "Bank of China Tower · Central", lat: 22.2793, lon: 114.1615, kw: "boc bank of china 中银大厦 花园道" },
+  { key: "tai_kwun", name_zh: "大馆（中区警署古迹群）", name_en: "Tai Kwun · Central Heritage", lat: 22.2814, lon: 114.1541, kw: "tai kwun 大馆 荷李活道 古迹" },
+  { key: "lkf", name_zh: "兰桂坊 · 中环", name_en: "Lan Kwai Fong · Central", lat: 22.2810, lon: 114.1556, kw: "lkf lan kwai fong 兰桂坊 德己立街" },
+  { key: "hkcec", name_zh: "香港会议展览中心 · 湾仔北", name_en: "HKCEC · Wan Chai North", lat: 22.2833, lon: 114.1731, kw: "hkcec 会展中心 湾仔北 博览道" },
+  { key: "lee_tung", name_zh: "利东街 · 湾仔", name_en: "Lee Tung Avenue · Wan Chai", lat: 22.2757, lon: 114.1718, kw: "lee tung 利东街 喜帖街 湾仔" },
+  { key: "hopewell", name_zh: "合和中心 · 湾仔", name_en: "Hopewell Centre · Wan Chai", lat: 22.2745, lon: 114.1716, kw: "hopewell 合和中心 湾仔" },
+  { key: "blue_house", name_zh: "湾仔蓝屋建筑群", name_en: "Blue House Cluster · Wan Chai", lat: 22.2743, lon: 114.1743, kw: "blue house 蓝屋 石水渠街" },
+  { key: "legco", name_zh: "添马 · 立法会综合大楼", name_en: "Tamar · Legislative Council", lat: 22.2813, lon: 114.1665, kw: "legco tamar 立法会 添马 政府总部" },
+  { key: "hk_park", name_zh: "香港公园 · 金钟", name_en: "Hong Kong Park · Admiralty", lat: 22.2772, lon: 114.1615, kw: "hk park hong kong park 香港公园" },
+  { key: "gov_house", name_zh: "香港礼宾府（法定古迹）", name_en: "Government House (Monument)", lat: 22.2787, lon: 114.1576, kw: "government house 礼宾府 上亚厘毕道" },
+  { key: "peak_tram", name_zh: "山顶缆车花园道总站", name_en: "Peak Tram Lower Terminus", lat: 22.2777, lon: 114.1592, kw: "peak tram 山顶缆车 花园道" },
+  { key: "pmq", name_zh: "PMQ 元创方 · 上环/中环", name_en: "PMQ · Central / Sheung Wan", lat: 22.2835, lon: 114.1518, kw: "pmq 元创方 鸭巴甸街 上环" },
+  { key: "western_mkt", name_zh: "西港城 · 上环", name_en: "Western Market · Sheung Wan", lat: 22.2869, lon: 114.1506, kw: "western market sheung wan 西港城 上环" },
+];
+
 const state = {
   config: null,
   map: null,
@@ -255,7 +292,18 @@ const state = {
   pulseStarted: false,
   is3D: false,
   hoveredOzpId: null,
+  legendHoverKey: null,
+  legendLockedKeys: new Set(),
   analyzeAbort: null,
+  bookmarks: (() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem("plancheck_bookmarks") || "[]");
+      return Array.isArray(raw) ? raw : [];
+    } catch (_) {
+      return [];
+    }
+  })(),
+  toastTimer: null,
   reportCache: new Map(),
   chatHistory: [],
   chatOpen: false,
@@ -285,6 +333,39 @@ const state = {
 
 function t(key) {
   return I18N[state.lang]?.[key] ?? I18N.zh[key] ?? key;
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast-pill");
+  if (!el) return;
+  if (state.toastTimer) clearTimeout(state.toastTimer);
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  state.toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+}
+
+function saveBookmarksToStorage() {
+  try {
+    localStorage.setItem("plancheck_bookmarks", JSON.stringify(state.bookmarks));
+  } catch (_) {}
+}
+
+function findBookmarkIndex(lat, lon) {
+  return state.bookmarks.findIndex(
+    (b) => Math.abs(b.lat - lat) < 0.00025 && Math.abs(b.lon - lon) < 0.00025
+  );
+}
+
+function updateBookmarkButtonUI() {
+  const btn = document.getElementById("btn-bookmark-site");
+  if (!btn) return;
+  const isSaved = findBookmarkIndex(state.selectedLat, state.selectedLon) >= 0;
+  btn.classList.toggle("saved", isSaved);
+  const tip = state.lang === "en"
+    ? isSaved ? "Remove bookmark" : "Save this site"
+    : isSaved ? "取消收藏此点位" : "收藏此点位";
+  btn.title = tip;
+  btn.setAttribute("aria-label", tip);
 }
 
 function renderWelcomeChips() {
@@ -329,6 +410,7 @@ function applyLanguage() {
   if (state.agentFocus.length > 0) renderAiFocusMarkers();
   updateChatContextBar();
   updateDockButtonUI();
+  updateBookmarkButtonUI();
 }
 
 function esc(str) {
@@ -1374,41 +1456,12 @@ function applyModeAndTheme() {
     map.moveLayer("building", mode === "hud" ? "ozp-pattern" : "pilot-mask-fill");
   }
 
-  // OZP fills, Hatch patterns & lines (Crystal-clear de-fogged Satellite mode: crisp boundaries only, no milky hatch!)
-  const isRoadOrWater = ["in", ["get", "ZONE_BASE"], ["literal", ["MRDJ", "NPPS", "MB"]]];
-  const isCommercial = ["==", ["get", "ZONE_BASE"], "C"];
-  map.setPaintProperty("ozp-fill", "fill-color", getOzpFillExpr(dark));
-  map.setPaintProperty("ozp-fill", "fill-opacity", [
-    "case",
-    ["boolean", ["feature-state", "hover"], false],
-    mode === "satellite" ? 0.28 : dark ? 0.86 : 0.86,
-    isRoadOrWater,
-    mode === "satellite" ? 0.02 : 0.04,
-    isCommercial,
-    mode === "satellite" ? 0.12 : dark ? 0.76 : 0.62,
-    mode === "satellite" ? 0.09 : dark ? 0.68 : 0.72,
-  ]);
-  map.setPaintProperty("ozp-pattern", "fill-pattern", getOzpPatternExpr(dark));
-  map.setPaintProperty("ozp-pattern", "fill-opacity", mode === "satellite" ? 0.0 : dark ? 0.94 : 0.92);
-  map.setPaintProperty("ozp-line", "line-color", [
-    "case",
-    ["boolean", ["feature-state", "hover"], false],
-    alert,
-    mode === "satellite" ? "rgba(255,255,255,0.82)" : dark ? "rgba(255,255,255,0.70)" : "#849C99",
-  ]);
-  map.setPaintProperty("ozp-line", "line-width", [
-    "case",
-    ["boolean", ["feature-state", "hover"], false],
-    2.4,
-    isRoadOrWater,
-    0.2,
-    mode === "satellite" ? 1.05 : 0.75,
-  ]);
-
-  // Heritage outlines
+  // Heritage outlines color (opacity synced inside applyOzpVisuals)
   map.setPaintProperty("heritage-fill", "fill-color", dark ? "#FFFFFF" : "#215046");
-  map.setPaintProperty("heritage-fill", "fill-opacity", mode === "satellite" ? 0.14 : dark ? 0.16 : 0.14);
   map.setPaintProperty("heritage-line", "line-color", dark ? "#FFFFFF" : "#215046");
+
+  // OZP fills, Hatch patterns, lines & heritage isolation dimming
+  applyOzpVisuals();
 
   // Background slopes
   map.setPaintProperty("slopes-other", "circle-color", dark ? "#CBD5E1" : "#5B7770");
@@ -1429,6 +1482,135 @@ function applyModeAndTheme() {
   map.setPaintProperty("selection-pin-dot", "circle-color", alert);
 
   applyOverlayVisibility();
+}
+
+function getActiveLegendZones() {
+  const keys = new Set(state.legendLockedKeys);
+  if (state.legendHoverKey) keys.add(state.legendHoverKey);
+  if (keys.size === 0) return null;
+  const zones = [];
+  keys.forEach((k) => {
+    k.split(",").forEach((z) => {
+      if (z) zones.push(z);
+    });
+  });
+  return zones;
+}
+
+function applyOzpVisuals() {
+  const map = state.map;
+  if (!map || !map.getLayer("ozp-fill")) return;
+  const mode = state.mode;
+  const dark = mode === "hud" || mode === "satellite";
+  const alert = alertHex();
+  const isRoadOrWater = ["in", ["get", "ZONE_BASE"], ["literal", ["MRDJ", "NPPS", "MB"]]];
+  const isCommercial = ["==", ["get", "ZONE_BASE"], "C"];
+  const activeZones = getActiveLegendZones();
+
+  map.setPaintProperty("ozp-fill", "fill-color", getOzpFillExpr(dark));
+  map.setPaintProperty("ozp-pattern", "fill-pattern", getOzpPatternExpr(dark));
+
+  if (activeZones && activeZones.length > 0) {
+    const isMatch = ["in", ["get", "ZONE_BASE"], ["literal", activeZones]];
+    map.setPaintProperty("ozp-fill", "fill-opacity", [
+      "case",
+      isMatch,
+      mode === "satellite" ? 0.34 : dark ? 0.92 : 0.88,
+      0.08,
+    ]);
+    map.setPaintProperty("ozp-pattern", "fill-opacity", [
+      "case",
+      isMatch,
+      mode === "satellite" ? 0.0 : 0.96,
+      0.06,
+    ]);
+    map.setPaintProperty("ozp-line", "line-color", [
+      "case",
+      isMatch,
+      alert,
+      dark ? "rgba(255,255,255,0.22)" : "rgba(132,156,153,0.28)",
+    ]);
+    map.setPaintProperty("ozp-line", "line-width", [
+      "case",
+      isMatch,
+      1.75,
+      0.4,
+    ]);
+    map.setPaintProperty("ozp-line", "line-opacity", [
+      "case",
+      isMatch,
+      1.0,
+      0.24,
+    ]);
+    // Also gently dim Declared Monuments so floating monument outlines don't distract during zone isolation
+    if (map.getLayer("heritage-fill")) map.setPaintProperty("heritage-fill", "fill-opacity", 0.03);
+    if (map.getLayer("heritage-line")) map.setPaintProperty("heritage-line", "line-opacity", 0.14);
+    return;
+  }
+
+  map.setPaintProperty("ozp-fill", "fill-opacity", [
+    "case",
+    ["boolean", ["feature-state", "hover"], false],
+    mode === "satellite" ? 0.28 : dark ? 0.86 : 0.86,
+    isRoadOrWater,
+    mode === "satellite" ? 0.02 : 0.04,
+    isCommercial,
+    mode === "satellite" ? 0.12 : dark ? 0.76 : 0.62,
+    mode === "satellite" ? 0.09 : dark ? 0.68 : 0.72,
+  ]);
+  map.setPaintProperty(
+    "ozp-pattern",
+    "fill-opacity",
+    mode === "satellite"
+      ? 0.0
+      : dark
+        ? ["interpolate", ["linear"], ["zoom"], 13.0, 0.28, 14.3, 0.44, 15.6, 0.78, 17.0, 0.90]
+        : ["interpolate", ["linear"], ["zoom"], 13.0, 0.24, 14.3, 0.38, 15.6, 0.72, 17.0, 0.86]
+  );
+  map.setPaintProperty("ozp-line", "line-color", [
+    "case",
+    ["boolean", ["feature-state", "hover"], false],
+    alert,
+    mode === "satellite" ? "rgba(255,255,255,0.82)" : dark ? "rgba(255,255,255,0.70)" : "#849C99",
+  ]);
+  map.setPaintProperty("ozp-line", "line-width", [
+    "case",
+    ["boolean", ["feature-state", "hover"], false],
+    2.4,
+    isRoadOrWater,
+    0.2,
+    mode === "satellite" ? 1.05 : 0.75,
+  ]);
+  map.setPaintProperty("ozp-line", "line-opacity", [
+    "case",
+    ["boolean", ["feature-state", "hover"], false],
+    1.0,
+    isRoadOrWater,
+    0.12,
+    0.65,
+  ]);
+  if (map.getLayer("heritage-fill")) {
+    map.setPaintProperty("heritage-fill", "fill-opacity", mode === "satellite" ? 0.14 : dark ? 0.16 : 0.14);
+  }
+  if (map.getLayer("heritage-line")) {
+    map.setPaintProperty("heritage-line", "line-opacity", 1.0);
+  }
+}
+
+function updateLegendFilterUI() {
+  const grid = document.getElementById("legend-zone-grid");
+  const clearBtn = document.getElementById("btn-clear-legend");
+  if (!grid) return;
+  const hasAny = state.legendLockedKeys.size > 0 || Boolean(state.legendHoverKey);
+  grid.classList.toggle("has-filter", hasAny);
+  if (clearBtn) clearBtn.classList.toggle("hidden", state.legendLockedKeys.size === 0);
+  grid.querySelectorAll(".leg-filter").forEach((btn) => {
+    const z = btn.dataset.zones || "";
+    const isLocked = state.legendLockedKeys.has(z);
+    const isActive = isLocked || state.legendHoverKey === z;
+    btn.classList.toggle("active-filter", hasAny && isActive);
+    btn.classList.toggle("locked", isLocked);
+  });
 }
 
 function applyOverlayVisibility() {
@@ -1699,6 +1881,7 @@ async function analyzeAndSelect(lat, lon, label = "选定点位", fly = false) {
     updateSelectionGraphics(false);
     renderSitePanel(data);
     updateChatContextBar();
+    updateBookmarkButtonUI();
   } catch (err) {
     if (err?.name === "AbortError") return;
     document.getElementById("site-content").innerHTML = `
@@ -2096,13 +2279,24 @@ async function sendChatQuery(query) {
   const input = document.getElementById("chat-input");
   input.value = "";
   input.style.height = "auto";
+  input.style.overflowY = "hidden";
+
+  // Guard: if asking specifically about "this/current site" when no valid land parcel is selected
+  const asksCurrentSite = /当前点位|这个点位|这里能|current(?:ly)? selected|this site|this parcel/i.test(trimmed);
+  const linkedSite = state.chatLinkSite && state.activeSite?.status === "ok" ? state.activeSite : null;
+  if (asksCurrentSite && !linkedSite) {
+    appendChatMessage("assistant", t("chatNeedSite"));
+    return;
+  }
+
   sendBtn.disabled = true;
   orbEl.classList.add("busy");
 
   const loadingEl = appendChatMessage("assistant", "", [], true);
+  const chatAbort = new AbortController();
+  const timeoutId = setTimeout(() => chatAbort.abort(), 32000);
 
   try {
-    const linkedSite = state.chatLinkSite && state.activeSite?.status === "ok" ? state.activeSite : null;
     const resp = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -2112,6 +2306,7 @@ async function sendChatQuery(query) {
         active_site: linkedSite,
         lang: state.lang,
       }),
+      signal: chatAbort.signal,
     });
     if (!resp.ok) {
       throw new Error(`HTTP ${resp.status}`);
@@ -2139,13 +2334,13 @@ async function sendChatQuery(query) {
         analyzeAndSelect(focus[0].lat, focus[0].lon, formatFocusLabel(focus[0], 0), false);
       } else {
         // Compute dynamic right padding so pinned sites never tuck under open chat + right workbench
-        let padRight = 120;
+        let padRight = window.innerWidth <= 768 ? 40 : 120;
         const wb = document.getElementById("workbench");
-        if (wb && !document.body.classList.contains("panel-collapsed")) {
+        if (window.innerWidth > 768 && wb && !document.body.classList.contains("panel-collapsed")) {
           padRight = Math.max(padRight, window.innerWidth - wb.getBoundingClientRect().left + 28);
         }
         const chatEl = document.getElementById("ai-chat-panel");
-        if (chatEl && state.chatOpen && !state.chatDocked) {
+        if (window.innerWidth > 768 && chatEl && state.chatOpen && !state.chatDocked) {
           const cr = chatEl.getBoundingClientRect();
           if (cr.right > window.innerWidth * 0.45) {
             padRight = Math.max(padRight, window.innerWidth - cr.left + 28);
@@ -2155,7 +2350,7 @@ async function sendChatQuery(query) {
         const bounds = new maplibregl.LngLatBounds();
         focus.forEach((p) => bounds.extend([p.lon, p.lat]));
         state.map.fitBounds(bounds, {
-          padding: { top: 110, bottom: 130, left: 96, right: padRight },
+          padding: { top: 110, bottom: window.innerWidth <= 768 ? 320 : 130, left: 60, right: padRight },
           maxZoom: 15.6,
           duration: 850,
         });
@@ -2163,8 +2358,16 @@ async function sendChatQuery(query) {
     }
   } catch (err) {
     loadingEl.remove();
-    appendChatMessage("assistant", `请求失败：${err.message}（请稍后重试，不会影响之前的对话记忆）`);
+    if (err?.name === "AbortError") {
+      appendChatMessage("assistant", t("chatTimeout"));
+    } else {
+      const msg = state.lang === "en"
+        ? `Request failed: ${err.message} (please retry; your chat history is preserved).`
+        : `请求失败：${err.message}（请稍后重试，不会影响之前的对话记忆）`;
+      appendChatMessage("assistant", msg);
+    }
   } finally {
+    clearTimeout(timeoutId);
     sendBtn.disabled = false;
     orbEl.classList.remove("busy");
   }
@@ -2331,6 +2534,7 @@ function setChatOpen(open) {
   const orb = document.getElementById("ai-orb");
   if (state.chatDocked) {
     state.chatOpen = true;
+    document.body.classList.remove("chat-open");
     if (open) {
       setPanelCollapsed(false);
       setWbTab("ai");
@@ -2339,6 +2543,7 @@ function setChatOpen(open) {
   }
   state.chatOpen = open;
   orb.classList.toggle("open", open);
+  document.body.classList.toggle("chat-open", open);
   if (open) {
     state.chatManualPos = false;
     positionChatBesideOrb();
@@ -2354,8 +2559,11 @@ function initDraggableOrbAndChat() {
   const panel = document.getElementById("ai-chat-panel");
   const dragbar = document.getElementById("ai-chat-dragbar");
 
-  // Default orb position: bottom-right with >24px clean clearance above the mode switcher bar
-  applyOrbPos(window.innerWidth - 76, window.innerHeight - 156);
+  // Default orb position: above bottom-right mode bar on desktop; above bottom card on mobile (zero overlap!)
+  const initOrbY = window.innerWidth <= 768
+    ? Math.max(116, Math.round(window.innerHeight * 0.42))
+    : window.innerHeight - 156;
+  applyOrbPos(window.innerWidth - 76, initOrbY);
 
   // First-load A+B Dynamic Island Intro:
   // 1) Spring pop -> expand pill ("问 PlanCheck AI" / "Ask PlanCheck AI") + diagonal glass sheen
@@ -2573,15 +2781,88 @@ function setPanelCollapsed(collapsed) {
   document.getElementById("btn-open-panel").classList.toggle("hidden", !collapsed);
 }
 
+function getAllSearchPlaces() {
+  const seen = new Set(HK_LANDMARKS.map((x) => x.key));
+  const extra = (state.config?.presets || [])
+    .filter((p) => p.key !== "victoria_harbour" && !seen.has(p.key))
+    .map((p) => ({ ...p, kw: `${p.name_zh} ${p.name_en}` }));
+  return [...HK_LANDMARKS, ...extra];
+}
+
 function renderPresetDropdown(filterText = "") {
   const listEl = document.getElementById("preset-list");
+  const savedSec = document.getElementById("saved-section");
+  const savedList = document.getElementById("saved-list");
   const isEn = state.lang === "en";
-  // Exclude "victoria_harbour" debug test site from user-facing search dropdown
-  const presets = (state.config?.presets || []).filter((p) => p.key !== "victoria_harbour");
   const lower = filterText.trim().toLowerCase();
+
+  // 1. Saved Sites / Bookmarks section
+  if (savedSec && savedList) {
+    const matchedSaved = lower
+      ? state.bookmarks.filter(
+          (b) =>
+            (b.label || "").toLowerCase().includes(lower) ||
+            (b.zone_label || "").toLowerCase().includes(lower) ||
+            (b.plan_no || "").toLowerCase().includes(lower)
+        )
+      : state.bookmarks;
+    if (matchedSaved.length > 0) {
+      savedSec.classList.remove("hidden");
+      savedList.innerHTML = matchedSaved
+        .map(
+          (b) => `
+          <div class="saved-item-row">
+            <button type="button" class="dropdown-item saved-jump" data-lat="${b.lat}" data-lon="${b.lon}" data-r="${b.bufferM || 100}" data-label="${esc(b.label)}">
+              <span>★ ${esc(b.label)}</span>
+              <span class="dropdown-item-coord">${esc(b.zone_label || "")}</span>
+            </button>
+            <button type="button" class="saved-del-btn" data-lat="${b.lat}" data-lon="${b.lon}" title="Remove">×</button>
+          </div>`
+        )
+        .join("");
+      savedList.querySelectorAll(".saved-jump").forEach((btn) => {
+        btn.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          const lat = Number(btn.dataset.lat);
+          const lon = Number(btn.dataset.lon);
+          const r = Number(btn.dataset.r) || 100;
+          state.bufferM = r;
+          document.querySelectorAll("#radius-rail .radius-btn").forEach((rb) => {
+            rb.classList.toggle("active", Number(rb.dataset.radius) === r);
+          });
+          clearAiFocus();
+          document.getElementById("search-dropdown").classList.add("hidden");
+          analyzeAndSelect(lat, lon, btn.dataset.label || t("selectedDefault"), true);
+        });
+      });
+      savedList.querySelectorAll(".saved-del-btn").forEach((btn) => {
+        btn.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const idx = findBookmarkIndex(Number(btn.dataset.lat), Number(btn.dataset.lon));
+          if (idx >= 0) {
+            state.bookmarks.splice(idx, 1);
+            saveBookmarksToStorage();
+            updateBookmarkButtonUI();
+            renderPresetDropdown(document.getElementById("search-input")?.value || "");
+          }
+        });
+      });
+    } else {
+      savedSec.classList.add("hidden");
+    }
+  }
+
+  // 2. Hong Kong Core Landmarks & Reference Sites
+  const places = getAllSearchPlaces();
   const matched = lower
-    ? presets.filter((p) => p.name_zh.toLowerCase().includes(lower) || p.name_en.toLowerCase().includes(lower))
-    : presets;
+    ? places.filter(
+        (p) =>
+          p.name_zh.toLowerCase().includes(lower) ||
+          p.name_en.toLowerCase().includes(lower) ||
+          (p.kw || "").toLowerCase().includes(lower)
+      )
+    : places;
 
   if (!matched.length) {
     listEl.innerHTML = `<div class="dropdown-heading">${esc(t("dropdownHint"))}</div>`;
@@ -2591,7 +2872,7 @@ function renderPresetDropdown(filterText = "") {
   listEl.innerHTML = matched
     .map(
       (p) => `
-      <button class="dropdown-item" data-key="${esc(p.key)}">
+      <button type="button" class="dropdown-item" data-key="${esc(p.key)}">
         <span>${esc(isEn ? p.name_en : p.name_zh)}</span>
         <span class="dropdown-item-coord">${p.lat.toFixed(3)}, ${p.lon.toFixed(3)}</span>
       </button>`
@@ -2601,7 +2882,7 @@ function renderPresetDropdown(filterText = "") {
   listEl.querySelectorAll(".dropdown-item").forEach((btn) => {
     btn.addEventListener("mousedown", (e) => {
       e.preventDefault();
-      const p = presets.find((x) => x.key === btn.dataset.key);
+      const p = places.find((x) => x.key === btn.dataset.key);
       if (p) {
         clearAiFocus();
         const nm = isEn ? p.name_en : p.name_zh;
@@ -2614,7 +2895,7 @@ function renderPresetDropdown(filterText = "") {
   });
 }
 
-function handleSearchSubmit(raw) {
+async function handleSearchSubmit(raw) {
   const q = raw.trim();
   if (!q) return;
   const coordMatch = q.match(/^(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)$/);
@@ -2627,19 +2908,105 @@ function handleSearchSubmit(raw) {
     analyzeAndSelect(lat, lon, `坐标 ${lat.toFixed(4)}, ${lon.toFixed(4)}`, true);
     return;
   }
-  const presets = (state.config?.presets || []).filter((p) => p.key !== "victoria_harbour");
+  const places = getAllSearchPlaces();
   const lower = q.toLowerCase();
-  const hit = presets.find((p) => p.name_zh.toLowerCase().includes(lower) || p.name_en.toLowerCase().includes(lower));
+  const hit = places.find(
+    (p) =>
+      p.name_zh.toLowerCase().includes(lower) ||
+      p.name_en.toLowerCase().includes(lower) ||
+      (p.kw || "").toLowerCase().includes(lower)
+  );
   if (hit) {
     document.getElementById("search-dropdown").classList.add("hidden");
-    analyzeAndSelect(hit.lat, hit.lon, hit.name_zh, true);
+    analyzeAndSelect(hit.lat, hit.lon, state.lang === "en" ? hit.name_en : hit.name_zh, true);
+    return;
   }
+
+  // Live bounded Nominatim fallback for any street or building inside HK Island pilot bounds
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&viewbox=114.148,22.290,114.188,22.270&bounded=1&q=${encodeURIComponent(q + " Hong Kong")}`;
+    const resp = await fetch(url, { headers: { Accept: "application/json" } });
+    const rows = await resp.json();
+    if (Array.isArray(rows) && rows.length > 0) {
+      const lat = Number(rows[0].lat);
+      const lon = Number(rows[0].lon);
+      const disp = (rows[0].display_name || q).split(",")[0].trim();
+      document.getElementById("search-dropdown").classList.add("hidden");
+      analyzeAndSelect(lat, lon, disp || q, true);
+      return;
+    }
+  } catch (_) {}
+  showToast(t("toastNotFound"));
+}
+
+function copyTextFallback(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (_) {}
+  ta.remove();
 }
 
 function bindUI() {
   initDraggableOrbAndChat();
   document.getElementById("btn-collapse-panel").addEventListener("click", () => setPanelCollapsed(true));
   document.getElementById("btn-open-panel").addEventListener("click", () => setPanelCollapsed(false));
+
+  // Bookmark / Save Site
+  document.getElementById("btn-bookmark-site")?.addEventListener("click", () => {
+    const idx = findBookmarkIndex(state.selectedLat, state.selectedLon);
+    if (idx >= 0) {
+      state.bookmarks.splice(idx, 1);
+      saveBookmarksToStorage();
+      updateBookmarkButtonUI();
+      showToast(t("toastUnsaved"));
+    } else {
+      const z = state.activeSite?.zoning || {};
+      const lbl =
+        state.selectedLabel && state.selectedLabel !== "选定点位" && state.selectedLabel !== "Selected Point"
+          ? state.selectedLabel
+          : z.zone_label
+            ? `${z.plan_no || ""} · ${z.zone_label}`
+            : `${state.selectedLat.toFixed(4)}, ${state.selectedLon.toFixed(4)}`;
+      state.bookmarks.unshift({
+        lat: state.selectedLat,
+        lon: state.selectedLon,
+        bufferM: state.bufferM,
+        zone_label: z.zone_label || "",
+        plan_no: z.plan_no || "",
+        label: lbl,
+      });
+      state.bookmarks = state.bookmarks.slice(0, 20);
+      saveBookmarksToStorage();
+      updateBookmarkButtonUI();
+      showToast(t("toastSaved"));
+    }
+  });
+
+  // One-click Shareable URL Copy (?lat=...&lon=...&r=...)
+  document.getElementById("btn-share-site")?.addEventListener("click", async () => {
+    const u = new URL(window.location.href);
+    u.searchParams.set("lat", state.selectedLat.toFixed(5));
+    u.searchParams.set("lon", state.selectedLon.toFixed(5));
+    u.searchParams.set("r", String(state.bufferM));
+    const shareUrl = u.toString();
+    try {
+      window.history.replaceState(null, "", u.pathname + u.search);
+    } catch (_) {}
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+      } else {
+        copyTextFallback(shareUrl);
+      }
+    } catch (_) {
+      copyTextFallback(shareUrl);
+    }
+    showToast(t("toastCopied"));
+  });
 
   // EN / 中 Bilingual Toggle
   document.getElementById("btn-lang").addEventListener("click", () => {
@@ -2724,11 +3091,43 @@ function bindUI() {
     applyModeAndTheme();
   });
 
-  // Legend collapse
+  // Legend collapse + Hover/Click Zone Isolation Filter
   const legendCard = document.getElementById("legend-card");
   document.getElementById("btn-toggle-legend").addEventListener("click", (e) => {
     const collapsed = legendCard.classList.toggle("collapsed");
     e.currentTarget.textContent = collapsed ? "+" : "−";
+  });
+
+  document.querySelectorAll("#legend-zone-grid .leg-filter").forEach((btn) => {
+    const key = btn.dataset.zones || "";
+    btn.title = state.lang === "en" ? "Hover to preview · Click to multi-select" : "悬停透视 · 点击可多选锁定";
+    btn.addEventListener("mouseenter", () => {
+      state.legendHoverKey = key;
+      updateLegendFilterUI();
+      applyOzpVisuals();
+    });
+    btn.addEventListener("mouseleave", () => {
+      state.legendHoverKey = null;
+      updateLegendFilterUI();
+      applyOzpVisuals();
+    });
+    btn.addEventListener("click", () => {
+      if (state.legendLockedKeys.has(key)) {
+        state.legendLockedKeys.delete(key);
+      } else {
+        state.legendLockedKeys.add(key);
+      }
+      state.legendHoverKey = null;
+      updateLegendFilterUI();
+      applyOzpVisuals();
+    });
+  });
+
+  document.getElementById("btn-clear-legend")?.addEventListener("click", () => {
+    state.legendLockedKeys.clear();
+    state.legendHoverKey = null;
+    updateLegendFilterUI();
+    applyOzpVisuals();
   });
 
   // Direct 3-mode theme switcher (图纸 / HUD / 卫星)
@@ -2872,6 +3271,21 @@ async function init() {
 
   map.on("load", () => {
     mountAllLayers();
+    const params = new URLSearchParams(window.location.search);
+    const pLat = Number(params.get("lat"));
+    const pLon = Number(params.get("lon"));
+    const pR = Number(params.get("r"));
+    if ([50, 100, 150, 200, 300].includes(pR)) {
+      state.bufferM = pR;
+      document.querySelectorAll("#radius-rail .radius-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.radius) === pR);
+      });
+    }
+    if (Number.isFinite(pLat) && Number.isFinite(pLon) && pLat > 22.25 && pLat < 22.31 && pLon > 114.13 && pLon < 114.21) {
+      const sharedLbl = state.lang === "en" ? "Shared Site" : "分享点位";
+      analyzeAndSelect(pLat, pLon, sharedLbl, true);
+      return;
+    }
     const wcPreset = (state.config?.presets || []).find((p) => p.key === "wanchai_core");
     const initLabel = wcPreset
       ? state.lang === "en"

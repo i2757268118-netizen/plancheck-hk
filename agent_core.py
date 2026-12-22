@@ -85,13 +85,14 @@ def _build_client(cfg: dict[str, str] | None = None) -> tuple[OpenAI, str]:
     client = OpenAI(
         api_key=cfg["api_key"],
         base_url=cfg["base_url"],
-        timeout=60.0,
+        timeout=22.0,
+        max_retries=0,
     )
     return client, cfg["model"]
 
 
 def _call_with_retry(fn, retries: int = 2):
-    """Retry once on transient rate-limit / network errors."""
+    """Retry once on brief transient 5xx/rate-limit errors; fail fast on timeouts."""
     last_exc = None
     for attempt in range(retries):
         try:
@@ -99,10 +100,12 @@ def _call_with_retry(fn, retries: int = 2):
         except Exception as exc:
             last_exc = exc
             msg = str(exc).lower()
-            transient = any(code in msg for code in ("429", "500", "502", "503", "504", "timeout", "connection"))
+            if "timeout" in msg or "timed out" in msg:
+                raise
+            transient = any(code in msg for code in ("429", "500", "502", "503", "504", "connection"))
             if not transient or attempt == retries - 1:
                 raise
-            time.sleep(1.2 * (attempt + 1))
+            time.sleep(0.9 * (attempt + 1))
     raise last_exc  # pragma: no cover
 
 

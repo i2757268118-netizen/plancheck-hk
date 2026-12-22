@@ -17,14 +17,15 @@
   <!-- Markdown Renderer -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-  <link rel="stylesheet" href="/static/styles.css?v=30" />
+  <link rel="stylesheet" href="/static/styles.css?v=35" />
 </head>
 <body>
   <!-- Full-Screen WebGL Map -->
   <div id="map"></div>
 
-  <!-- Crisp Hover Tooltip -->
+  <!-- Crisp Hover Tooltip & Subtle Action Toast -->
   <div id="hover-tooltip" class="hover-tooltip hidden"></div>
+  <div id="toast-pill" class="toast-pill hidden" role="status" aria-live="polite"></div>
 
   <!-- Top-Left: Editorial Brand + Clean Search with Dropdown Presets -->
   <div class="top-left-stack" id="top-left-stack">
@@ -87,7 +88,11 @@
         <button id="search-clear" class="tool-icon-btn hidden" title="清除">×</button>
       </div>
       <div id="search-dropdown" class="surface search-dropdown hidden">
-        <div class="dropdown-heading" data-i18n="dropdownHeading">推荐参考地块</div>
+        <div id="saved-section" class="hidden">
+          <div class="dropdown-heading" data-i18n="savedHeading">★ 已收藏点位</div>
+          <div id="saved-list"></div>
+        </div>
+        <div class="dropdown-heading" data-i18n="dropdownHeading">香港地标与参考点位</div>
         <div id="preset-list"></div>
       </div>
     </div>
@@ -115,18 +120,21 @@
       <div id="legend-card" class="surface legend-card">
         <div class="legend-head">
           <span class="legend-title" data-i18n="legendTitle">LEGEND · 图例</span>
-          <button id="btn-toggle-legend" class="legend-min-btn" title="收起/展开图例">−</button>
+          <div class="legend-head-actions">
+            <button type="button" id="btn-clear-legend" class="legend-clear-btn hidden" data-i18n="legendClear">清除</button>
+            <button id="btn-toggle-legend" class="legend-min-btn" title="收起/展开图例">−</button>
+          </div>
         </div>
         <div id="legend-body" class="legend-body">
-          <div class="legend-grid">
-            <span class="leg-item"><span class="swatch sw-c"></span><span data-i18n="legC">商业 C</span></span>
-            <span class="leg-item"><span class="swatch sw-ra"></span><span data-i18n="legRA">住宅 R(A)</span></span>
-            <span class="leg-item"><span class="swatch sw-rb"></span><span data-i18n="legRB">住宅 R(B/C)</span></span>
-            <span class="leg-item"><span class="swatch sw-gic"></span><span data-i18n="legGIC">公共 G/IC</span></span>
-            <span class="leg-item"><span class="swatch sw-o"></span><span data-i18n="legO">休憩 O</span></span>
-            <span class="leg-item"><span class="swatch sw-gb"></span><span data-i18n="legGB">绿化 GB</span></span>
-            <span class="leg-item"><span class="swatch sw-ou"></span><span data-i18n="legOU">指定 OU</span></span>
-            <span class="leg-item"><span class="swatch sw-cda"></span><span data-i18n="legCDA">综合 CDA</span></span>
+          <div class="legend-grid" id="legend-zone-grid">
+            <button type="button" class="leg-item leg-filter" data-zones="C"><span class="swatch sw-c"></span><span data-i18n="legC">商业 C</span></button>
+            <button type="button" class="leg-item leg-filter" data-zones="R(A)"><span class="swatch sw-ra"></span><span data-i18n="legRA">住宅 R(A)</span></button>
+            <button type="button" class="leg-item leg-filter" data-zones="R(B),R(C),R(E)"><span class="swatch sw-rb"></span><span data-i18n="legRB">住宅 R(B/C)</span></button>
+            <button type="button" class="leg-item leg-filter" data-zones="G/IC"><span class="swatch sw-gic"></span><span data-i18n="legGIC">公共 G/IC</span></button>
+            <button type="button" class="leg-item leg-filter" data-zones="O"><span class="swatch sw-o"></span><span data-i18n="legO">休憩 O</span></button>
+            <button type="button" class="leg-item leg-filter" data-zones="GB,CP"><span class="swatch sw-gb"></span><span data-i18n="legGB">绿化 GB</span></button>
+            <button type="button" class="leg-item leg-filter" data-zones="OU"><span class="swatch sw-ou"></span><span data-i18n="legOU">指定 OU</span></button>
+            <button type="button" class="leg-item leg-filter" data-zones="CDA"><span class="swatch sw-cda"></span><span data-i18n="legCDA">综合 CDA</span></button>
           </div>
           <div class="legend-divider"></div>
           <div class="legend-constraints">
@@ -197,6 +205,17 @@
         <button type="button" class="wb-tab" data-wb-tab="ai" data-i18n="wbAiTab">AI 顾问</button>
       </div>
       <div class="wb-actions">
+        <button type="button" id="btn-bookmark-site" class="tool-icon-btn" title="收藏此点位 / Save site" aria-label="Save site">
+          <svg viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+        <button type="button" id="btn-share-site" class="tool-icon-btn" title="复制点位分享链接 / Share link" aria-label="Share site link">
+          <svg viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </button>
         <button id="btn-collapse-panel" class="tool-icon-btn" title="收起面板">→</button>
       </div>
     </div>
@@ -321,6 +340,6 @@
     <div id="chat-resize-br" class="chat-resize-handle br" title="Drag to resize / 拖动调整大小" aria-hidden="true"></div>
   </section>
 
-  <script src="/static/app.js?v=32"></script>
+  <script src="/static/app.js?v=39"></script>
 </body>
 </html>

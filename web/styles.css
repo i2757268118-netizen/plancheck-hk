@@ -317,6 +317,66 @@ button, input, select, textarea {
   right: 0;
   z-index: 20;
   padding: 4px 0;
+  max-height: 330px;
+  overflow-y: auto;
+}
+.search-dropdown::-webkit-scrollbar {
+  width: 4px;
+}
+.search-dropdown::-webkit-scrollbar-thumb {
+  background: var(--border-soft);
+  border-radius: 4px;
+}
+.saved-item-row {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--border-hairline);
+}
+.saved-item-row .dropdown-item {
+  border-top: none;
+  flex: 1;
+  min-width: 0;
+}
+.saved-del-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 6px 10px 6px 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.saved-del-btn:hover {
+  color: var(--alert);
+}
+#btn-bookmark-site.saved {
+  color: var(--alert);
+}
+#btn-bookmark-site.saved svg {
+  fill: var(--alert);
+}
+
+/* Subtle Action Toast Pill */
+.toast-pill {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: toastIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
 }
 .dropdown-heading {
   font-family: 'IBM Plex Mono', monospace;
@@ -426,6 +486,26 @@ button, input, select, textarea {
   letter-spacing: 0.08em;
   color: var(--text-secondary);
 }
+.legend-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-clear-btn {
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--alert);
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.legend-clear-btn:hover {
+  background: var(--alert-soft);
+  border-color: var(--alert);
+}
 .legend-min-btn {
   border: none;
   background: transparent;
@@ -465,6 +545,29 @@ button, input, select, textarea {
   font-size: 10px;
   color: var(--text-secondary);
   white-space: nowrap;
+}
+.leg-filter {
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 5px;
+  padding: 2px 3px;
+  margin: -2px -3px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+.leg-filter:hover {
+  background: var(--accent-soft);
+  color: var(--text-main);
+}
+.leg-filter.locked {
+  background: var(--alert-soft);
+  border-color: var(--alert);
+  color: var(--alert);
+  font-weight: 600;
+}
+.legend-grid.has-filter .leg-filter:not(.active-filter) {
+  opacity: 0.42;
 }
 
 /* Hatch Swatches — synced with MapLibre Canvas patterns */
@@ -2257,13 +2360,129 @@ html[data-theme="dark"] .ai-orb-core {
 .ai-marker.MEDIUM { background: #B06A12; color: #FFFFFF; }
 .ai-marker.HIGH { background: #C5397F; color: #FFFFFF; }
 
-@media (max-width: 900px) {
-  .workbench {
-    width: calc(100vw - 24px);
-    top: auto;
-    right: 12px;
-    bottom: 64px;
-    max-height: 46vh;
-  }
+/* Tablet & Mobile Responsive Layout (WeChat / iOS / Android / iPad) */
+@media (max-width: 960px) {
   .legend-card { display: none; }
+}
+
+@media (max-width: 768px) {
+  .top-left-stack {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+  .brand-bar {
+    padding: 8px 10px 8px 12px;
+  }
+  .search-box {
+    padding: 6px 9px;
+  }
+  .search-dropdown {
+    max-height: 42vh;
+  }
+  .workbench {
+    width: auto;
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 54px;
+    max-height: 41vh;
+    border-radius: 14px;
+  }
+  .workbench.ai-tab-open {
+    height: 58vh;
+    max-height: calc(100dvh - 120px);
+  }
+  body.panel-collapsed .workbench {
+    transform: translateY(125%);
+  }
+  body.chat-open .workbench:not(.has-docked-ai) {
+    transform: translateY(125%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .reopen-btn {
+    top: auto;
+    right: auto;
+    left: 10px;
+    bottom: 54px;
+    padding: 7px 11px;
+  }
+  .bottom-left-stack {
+    left: 10px;
+    bottom: 10px;
+    z-index: 12;
+  }
+  .zoom-stack {
+    flex-direction: row;
+  }
+  .zoom-stack .ctrl-sep {
+    width: 1px;
+    height: auto;
+  }
+  .maplibregl-ctrl-bottom-left {
+    left: 10px !important;
+    bottom: 50px !important;
+    display: none;
+  }
+  .bottom-right-stack {
+    right: 10px;
+    bottom: 10px;
+    z-index: 12;
+  }
+  .maplibregl-ctrl-attrib {
+    display: none !important;
+  }
+
+  /* Mobile AI Orb: never overlap open chat sheet! */
+  body.chat-open .ai-orb {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: scale(0.72) !important;
+  }
+  .ai-orb-label {
+    display: none !important;
+  }
+
+  /* Mobile Floating AI Chat -> Sleek Full-Width Bottom Sheet */
+  .ai-chat-panel:not(.docked) {
+    left: 10px !important;
+    right: 10px !important;
+    top: auto !important;
+    bottom: 10px !important;
+    width: calc(100vw - 20px) !important;
+    height: 60vh !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 118px) !important;
+    min-width: 0 !important;
+    min-height: 280px !important;
+    border-radius: 16px;
+  }
+  .ai-chat-panel:not(.docked) #btn-dock-chat,
+  .ai-chat-panel:not(.docked) #btn-expand-chat,
+  .ai-chat-panel:not(.docked) .chat-resize-handle {
+    display: none !important;
+  }
+  .radius-bar {
+    padding: 6px 10px;
+  }
+  .radius-btn {
+    padding: 3.5px 5.5px;
+    font-size: 9.5px;
+  }
+  .toast-pill {
+    top: auto;
+    bottom: 66px;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand-sep,
+  .brand-sub {
+    display: none;
+  }
+  .radius-label {
+    display: none;
+  }
 }
