@@ -91,8 +91,9 @@ def _build_client(cfg: dict[str, str] | None = None) -> tuple[OpenAI, str]:
     return client, cfg["model"]
 
 
-def _call_with_retry(fn, retries: int = 3):
-    """Retry up to twice on transient 503/5xx/429 upstream spikes; fail fast on timeouts."""
+def _call_with_retry(fn, retries: int = 4):
+    """Retry up to 3 times with stepped backoff on transient 503/5xx/429 upstream spikes."""
+    backoffs = (1.2, 2.5, 4.0)
     last_exc = None
     for attempt in range(retries):
         try:
@@ -102,10 +103,13 @@ def _call_with_retry(fn, retries: int = 3):
             msg = str(exc).lower()
             if "timeout" in msg or "timed out" in msg:
                 raise
-            transient = any(code in msg for code in ("429", "500", "502", "503", "504", "connection"))
+            transient = any(
+                code in msg
+                for code in ("429", "500", "502", "503", "504", "unavailable", "overloaded", "high demand", "connection")
+            )
             if not transient or attempt == retries - 1:
                 raise
-            time.sleep(1.0 * (attempt + 1))
+            time.sleep(backoffs[min(attempt, len(backoffs) - 1)])
     raise last_exc  # pragma: no cover
 
 
@@ -327,8 +331,15 @@ def _normalize_chat_history(chat_history: list[dict[str, Any]] | None) -> list[d
         text = str(raw_content).strip()
         if not text:
             continue
-        # Skip old error placeholder turns so they don't poison follow-ups
-        if role == "assistant" and (text.startswith("AI 顾问调用失败") or text.startswith("AI 副驾驶调用失败") or text.startswith("请求失败")):
+        # Skip old error/fallback placeholder turns so they don't poison follow-ups
+        if role == "assistant" and (
+            text.startswith("AI 顾问暂时调用失败")
+            or text.startswith("AI 顾问调用失败")
+            or text.startswith("AI 副驾驶调用失败")
+            or text.startswith("请求失败")
+            or text.startswith("**云端 AI 通道瞬时排队中")
+            or text.startswith("**AI Channel Temporarily Busy")
+        ):
             continue
         # Trim very long historical assistant tables to keep token budget fast & clean
         if len(text) > 1800:
@@ -579,8 +590,11 @@ def run_spatial_agent(
                                 "label_en": site_label,
                                 "plan_no": z["plan_no"],
                                 "zone_label": z["zone_label"],
+                                "bhc_display_zh": bhc.get("display_zh", "未标示"),
+                                "bhc_display_en": bhc.get("display_en", "Not Stipulated"),
                                 "risk_level": r["overall_level"],
                                 "slopes_count": s["count"],
+                                "cat1_count": s["cat1_count"],
                                 "heritage_count": h["count"],
                                 "status": "ok",
                             }
@@ -638,8 +652,11 @@ def run_spatial_agent(
                                 "lon": s_item["lon"],
                                 "buffer_m": s_item["buffer_m"],
                                 "zone_label": s_item["zone_label"],
+                                "bhc_display_zh": s_item.get("bhc_display_zh", "未标示"),
+                                "bhc_display_en": s_item.get("bhc_display_en", "Not Stipulated"),
                                 "risk_level": s_item["risk_level"],
                                 "slopes_count": s_item["slopes_count"],
+                                "cat1_count": s_item.get("cat1_count", 0),
                                 "heritage_count": s_item["heritage_count"],
                                 "status": "ok",
                             }
@@ -688,6 +705,60 @@ def run_spatial_agent(
     except Exception as exc:
         err_lower = str(exc).lower()
         is_quota = any(k in err_lower for k in ("429", "quota", "rate limit", "resource_exhausted", "too many requests"))
+        is_transient = any(
+            k in err_lower
+            for k in ("503", "502", "504", "500", "unavailable", "overloaded", "high demand", "timeout", "timed out", "connection")
+        )
+        ok_sites = [f for f in map_focus if f.get("status") == "ok"]
+
+        # If spatial engine tools ALREADY succeeded before upstream LLM threw 503/timeout,
+        # render a deterministic comparison table from those verified sites instead of failing!
+        if ok_sites and (is_transient or is_quota):
+            if is_en:
+                rows = []
+                for idx, s_item in enumerate(ok_sites, start=1):
+                    zone = s_item.get("zone_label") or "-"
+                    bhc_val = s_item.get("bhc_display_en") or "Not Stipulated"
+                    sc = s_item.get("slopes_count", 0)
+                    c1 = s_item.get("cat1_count", 0)
+                    slope_cell = f"{sc} ({c1} Cat.1)" if c1 else f"{sc}"
+                    risk = s_item.get("risk_level") or "-"
+                    rows.append(f"| #{idx} | `{zone}` | {bhc_val} | {slope_cell} | **{risk}** |")
+                reply_msg = (
+                    "> **Upstream AI temporarily busy — showing verified HK1980 spatial engine results directly** "
+                    "(sites are pinned on the map; click `#1`, `#2`, `#3` to inspect):\n\n"
+                    "| # | Zone | BHC | Slopes | Risk |\n"
+                    "| :--- | :--- | :--- | :--- | :--- |\n"
+                    + "\n".join(rows)
+                    + "\n\n*Tip: Click any pinned marker for full OZP Column 1/2 Notes and click **Draft AI Memo** for a structured summary, or retry your question in a few seconds.*"
+                )
+            else:
+                risk_zh_map = {"LOW": "低风险", "MEDIUM": "中风险", "HIGH": "高风险"}
+                rows = []
+                for idx, s_item in enumerate(ok_sites, start=1):
+                    zone = s_item.get("zone_label") or "-"
+                    bhc_val = s_item.get("bhc_display_zh") or "未标示"
+                    sc = s_item.get("slopes_count", 0)
+                    c1 = s_item.get("cat1_count", 0)
+                    slope_cell = f"{sc}（1类:{c1}）" if c1 else f"{sc}"
+                    risk = risk_zh_map.get(s_item.get("risk_level", ""), s_item.get("risk_level") or "-")
+                    rows.append(f"| #{idx} | `{zone}` | {bhc_val} | {slope_cell} | **{risk}** |")
+                reply_msg = (
+                    "> **提示**：上游 AI 通道瞬间排队，以下为你直接呈现 **HK1980 官方空间引擎**已核查完成的真实候选地块"
+                    "（已在地图同步打点，点击 `#1`、`#2` 可直接飞往查看）：\n\n"
+                    "| # | 分区 | 高限 | 斜坡 | 风险 |\n"
+                    "| :--- | :--- | :--- | :--- | :--- |\n"
+                    + "\n".join(rows)
+                    + "\n\n*提示：点击任意编号或地图标点即可查看完整第一/二栏法定注释；稍等 3–5 秒重新提问即可获取完整 AI 商业解读。*"
+                )
+            return {
+                "reply": reply_msg,
+                "tool_trace": tool_trace,
+                "map_focus": map_focus,
+                "mode": "fallback",
+                "model": get_llm_config()["model"],
+            }
+
         if is_quota:
             reply_msg = (
                 "**Daily Free AI Quota Reached** — Today's free Gemini API quota has temporarily hit its cap and resets automatically tomorrow.\n\n"
@@ -702,10 +773,26 @@ def run_spatial_agent(
                 "mode": "rate_limited",
                 "model": get_llm_config()["model"],
             }
+
+        if is_transient:
+            reply_msg = (
+                "**AI Channel Temporarily Busy (503)** — Upstream free Gemini service is experiencing a momentary traffic spike. Please retry in 3–5 seconds.\n\n"
+                "All deterministic **HK1980 map screening tools** and offline compliance memos remain 100% instant."
+                if is_en
+                else "**云端 AI 通道瞬时排队中（503）** — Google 免费模型当前访问量较高，请稍等 3～5 秒后重新发送即可。\n\n在此期间，地图上全部 **HK1980 确定性空间核查与离线备忘录**均不受影响，点击地图任意位置即可秒出结果。"
+            )
+            return {
+                "reply": reply_msg,
+                "tool_trace": tool_trace,
+                "map_focus": map_focus,
+                "mode": "error",
+                "model": get_llm_config()["model"],
+            }
+
         reply_msg = (
-            f"AI Advisor encountered a temporary error. Please retry shortly.\n\nDetails: `{exc}`"
+            "AI Advisor encountered a temporary error. Please retry shortly."
             if is_en
-            else f"AI 顾问暂时调用失败，请稍后重试或检查 API 密钥配置。\n\n错误详情：`{exc}`"
+            else "AI 顾问暂时繁忙，请稍等几秒后重试（不影响左侧地图的全部空间核查功能）。"
         )
         return {
             "reply": reply_msg,

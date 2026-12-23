@@ -2294,7 +2294,7 @@ async function sendChatQuery(query) {
 
   const loadingEl = appendChatMessage("assistant", "", [], true);
   const chatAbort = new AbortController();
-  const timeoutId = setTimeout(() => chatAbort.abort(), 32000);
+  const timeoutId = setTimeout(() => chatAbort.abort(), 42000);
 
   try {
     const resp = await fetch("/api/chat", {

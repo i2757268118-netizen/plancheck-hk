@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections import defaultdict, deque
 from functools import lru_cache
+import gc
 import json
 import os
 from pathlib import Path
@@ -94,7 +95,7 @@ class ChatRequest(BaseModel):
 def _build_slopes_point_geojson() -> dict[str, Any]:
     """Convert 2,311 slope polygons into a lightweight Point FeatureCollection for WebGL glow rendering."""
     layers = load_spatial_layers()
-    gdf = layers["slopes_4326"]
+    gdf = layers["slopes_2326"]
     features: list[dict[str, Any]] = []
     for _, row in gdf.iterrows():
         lat = row.get("LAT")
@@ -145,6 +146,7 @@ def warmup() -> None:
     _load_ozp_with_ids()
     _build_slopes_point_geojson()
     _load_heritage()
+    gc.collect()
 
 
 @app.get("/")

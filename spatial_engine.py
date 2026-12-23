@@ -11,6 +11,7 @@ Provides 100% deterministic, zero-hallucination geospatial lookups for:
 from __future__ import annotations
 
 from functools import lru_cache
+import gc
 import json
 from pathlib import Path
 from typing import Any
@@ -69,7 +70,7 @@ MEDIUM_RESTRICTION_ZONES = {"G/IC", "CDA", "OU", "R(C)", "R(E)", "MRDJ", "NPPS",
 
 @lru_cache(maxsize=1)
 def load_spatial_layers() -> dict[str, Any]:
-    """Load and cache both WGS84 (web display) and HK1980 EPSG:2326 (meter calc) layers."""
+    """Load and cache HK1980 EPSG:2326 layers (dropping duplicate WGS84 frames to minimize RAM)."""
     ozp_4326 = gpd.read_file(DATA_DIR / "ozp_pilot.geojson")
     slopes_4326 = gpd.read_file(DATA_DIR / "slopes_pilot.geojson")
     heritage_4326 = gpd.read_file(DATA_DIR / "heritage_pilot.geojson")
@@ -85,6 +86,9 @@ def load_spatial_layers() -> dict[str, Any]:
     heritage_2326 = heritage_4326.to_crs(epsg=2326)
     bhc_2326 = bhc_4326.to_crs(epsg=2326)
 
+    # Free redundant WGS84 geometries immediately (keeps cloud memory well under 512MB)
+    del ozp_4326, slopes_4326, heritage_4326, bhc_4326
+
     # Warm up spatial indices
     _ = ozp_2326.sindex
     _ = slopes_2326.sindex
@@ -92,11 +96,9 @@ def load_spatial_layers() -> dict[str, Any]:
     if not bhc_2326.empty:
         _ = bhc_2326.sindex
 
+    gc.collect()
+
     return {
-        "ozp_4326": ozp_4326,
-        "slopes_4326": slopes_4326,
-        "heritage_4326": heritage_4326,
-        "bhc_4326": bhc_4326,
         "ozp_2326": ozp_2326,
         "slopes_2326": slopes_2326,
         "heritage_2326": heritage_2326,
