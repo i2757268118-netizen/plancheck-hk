@@ -25,9 +25,9 @@
 
 > **Live Demo**: [https://plancheck-hk.onrender.com](https://plancheck-hk.onrender.com) *(Render free tier wakes in ~30s on cold start — watch the 12s animated preview below immediately)*
 
-### 15-Second Walkthrough
+### 30-Second Interactive Demo
 
-![PlanCheck HK Animated Walkthrough](docs/demo-preview.gif)
+[![PlanCheck HK Animated Walkthrough](docs/demo-preview.gif)](https://github.com/user-attachments/assets/20d96b11-b1b0-429f-8cb2-99fed00d1fe9)
 
 | Architectural Drafting Mode (Light · 200m Radar Ring & BHC `110 mPD`) | Dark HUD Mode + Multi-Site AI Advisor (`#1 #2 #3` Linked Table) |
 | :---: | :---: |
